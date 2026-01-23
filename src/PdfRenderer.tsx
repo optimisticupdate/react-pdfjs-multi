@@ -1,19 +1,14 @@
 import React, { PureComponent, RefObject } from 'react';
-import { PDFDocumentProxy } from 'pdfjs-dist';
+import type { PDFDocumentProxy } from 'pdfjs-dist';
 import PdfRendererControls from './PdfRendererControls';
 import 'pdfjs-dist/web/pdf_viewer.css';
 import './PdfRenderer.scss';
 import { I18nDataRenderer, defaultI18n, I18nContext } from './I18nContext';
 import { getPDFFileNameFromURL } from './lib/filenameHelper';
+import { PDFViewer, DownloadManager, EventBus } from 'pdfjs-dist/web/pdf_viewer';
 
 const roundToNearest = (numToRound: number, numToRoundTo: number) =>
   Math.round(numToRound / numToRoundTo) * numToRoundTo;
-
-const {
-  PDFViewer,
-  DownloadManager,
-  EventBus,
-} = require('pdfjs-dist/web/pdf_viewer');
 
 const initialState = {
   scale: 100,

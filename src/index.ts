@@ -1,14 +1,9 @@
-import PdfRenderer, { RendererDocumentPosition } from './PdfRenderer';
-import PdfMultiViewer, { I18nData } from './PdfMultiViewer';
-import { PDFDocumentProxy } from 'pdfjs-dist';
+import PdfRenderer from './PdfRenderer';
+import type { RendererDocumentPosition } from './PdfRenderer';
+import PdfMultiViewer from './PdfMultiViewer';
+import type { I18nData } from './PdfMultiViewer';
+import * as PdfjsLib from 'pdfjs-dist';
+import type { PDFDocumentProxy } from 'pdfjs-dist';
 
-const PdfjsLib = require('pdfjs-dist/build/pdf');
-
-export {
-  I18nData,
-  PdfMultiViewer,
-  PdfRenderer,
-  PdfjsLib,
-  PDFDocumentProxy,
-  RendererDocumentPosition,
-};
+export { PdfMultiViewer, PdfRenderer, PdfjsLib };
+export type { I18nData, PDFDocumentProxy, RendererDocumentPosition };

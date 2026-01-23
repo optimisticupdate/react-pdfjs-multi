@@ -1,99 +1,108 @@
 {
-  "name": "react-pdfjs-multi",
-  "version": "0.5.1",
-  "description": "React wrapper for pdfjs with multiple file support",
-  "main": "dist/index.js",
-  "module": "dist/index.es.js",
-  "types": "dist/index.d.ts",
-  "scripts": {
-    "prebuild": "rimraf dist",
-    "build": "rollup -c",
-    "build:example": "cd examples && yarn && yarn build",
-    "prepare": "npm run build",
-    "start": "rollup -c -w",
-    "test": "jest --env=jsdom",
-    "test:watch": "npm run test -- --watch",
-    "coveralls": "jest --coverage && cat ./__tests__/coverage/lcov.info | coveralls"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/marcklei/react-pdfjs-multi.git"
-  },
-  "keywords": [
-    "react",
-    "pdfjs",
-    "pdf",
-    "pdf-viewer"
-  ],
-  "files": [
-    "dist"
-  ],
-  "author": "Marcus Klein",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/marcklei/react-pdfjs-multi/issues"
-  },
-  "homepage": "https://github.com/marcklei/react-pdfjs-multi#readme",
-  "devDependencies": {
-    "@types/enzyme": "^3.1.14",
-    "@types/enzyme-adapter-react-16": "^1.0.3",
-    "@types/jest": "^26.0.4",
-    "@types/pdfjs-dist": "^2.1.2",
-    "@types/react": "^16.4.14",
-    "@types/react-dom": "^16.0.7",
-    "caniuse-lite": "^1.0.30000886",
-    "coveralls": "^3.0.2",
-    "cssnano": "^4.1.0",
-    "enzyme": "^3.6.0",
-    "enzyme-adapter-react-16": "^1.5.0",
-    "jest": "^26.1.0",
-    "node-sass": "^4.9.3",
-    "postcss-cssnext": "^3.1.0",
-    "postcss-url": "^8.0.0",
-    "react": "^16.5.2",
-    "react-dom": "^16.5.2",
-    "rimraf": "^3.0.0",
-    "rollup": "^2.21.0",
-    "rollup-plugin-commonjs": "^10.1.0",
-    "rollup-plugin-node-resolve": "^5.2.0",
-    "rollup-plugin-peer-deps-external": "^2.2.0",
-    "rollup-plugin-postcss": "^3.1.3",
-    "rollup-plugin-scss": "^2.5.0",
-    "rollup-plugin-typescript2": "^0.27.1",
-    "rollup-plugin-url": "^3.0.0",
-    "ts-jest": "^26.1.3",
-    "tslint": "^6.1.2",
-    "tslint-react": "^5.0.0",
-    "typescript": "^3.0.3"
-  },
-  "peerDependencies": {
-    "react": "^16.0.0",
-    "react-dom": "^16.0.0"
-  },
-  "dependencies": {
-    "custom-event-polyfill": "^1.0.6",
-    "pdfjs-dist": "2.5.207"
-  },
-  "jest": {
-    "transform": {
-      ".(ts|tsx)": "ts-jest"
-    },
-    "setupFiles": [
-      "raf/polyfill",
-      "<rootDir>/__tests__/setup/setupTest.ts"
-    ],
-    "testMatch": [
-      "<rootDir>/__tests__/**/?(*.)(spec|test).ts?(x)"
-    ],
-    "moduleNameMapper": {
-      "\\.(css|scss)$": "<rootDir>/__mocks__/styleMock.ts"
-    },
-    "moduleFileExtensions": [
-      "ts",
-      "tsx",
-      "js",
-      "json"
-    ],
-    "coverageDirectory": "<rootDir>/__tests__/coverage"
-  }
+	"name": "react-pdfjs-multi",
+	"version": "0.5.1",
+	"description": "React wrapper for pdfjs with multiple file support",
+	"main": "dist/index.js",
+	"module": "dist/index.mjs",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.mjs",
+			"require": "./dist/index.js"
+		},
+		"./dist/react-pdfjs-multi.css": "./dist/react-pdfjs-multi.css",
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"build:example": "pnpm -C examples install && pnpm -C examples build",
+		"dev:example": "pnpm -C examples install && pnpm -C examples dev",
+		"preview:example": "pnpm -C examples install && pnpm -C examples preview",
+		"prepare": "pnpm run build",
+		"start": "tsdown --watch",
+		"test": "jest --env=jsdom",
+		"test:watch": "npm run test -- --watch",
+		"coveralls": "jest --coverage && cat ./__tests__/coverage/lcov.info | coveralls"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/optimisticupdate/react-pdfjs-multi.git"
+	},
+	"keywords": [
+		"react",
+		"pdfjs",
+		"pdf",
+		"pdf-viewer"
+	],
+	"files": [
+		"dist"
+	],
+	"engines": {
+		"node": ">=22.0.0"
+	},
+	"packageManager": "pnpm@10.22.0",
+	"author": "Marcus Klein",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/optimisticupdate/react-pdfjs-multi/issues"
+	},
+	"homepage": "https://github.com/optimisticupdate/react-pdfjs-multi#readme",
+	"devDependencies": {
+		"@types/enzyme": "^3.1.14",
+		"@types/enzyme-adapter-react-16": "^1.0.3",
+		"@types/jest": "^26.0.4",
+		"@types/pdfjs-dist": "^2.1.2",
+		"@types/react": "^18.2.48",
+		"@types/react-dom": "^18.2.18",
+		"caniuse-lite": "^1.0.30000886",
+		"coveralls": "^3.0.2",
+		"cssnano": "^6.0.2",
+		"enzyme": "^3.6.0",
+		"enzyme-adapter-react-16": "^1.5.0",
+		"jest": "^26.1.0",
+		"postcss": "^8.4.38",
+		"postcss-preset-env": "^9.3.0",
+		"postcss-url": "^10.1.3",
+		"react": "^18.2.0",
+		"react-dom": "^18.2.0",
+		"rollup-plugin-postcss": "^4.0.2",
+		"sass": "^1.71.1",
+		"ts-jest": "^26.1.3",
+		"tsdown": "^0.11.0",
+		"tslint": "^6.1.2",
+		"tslint-react": "^5.0.0",
+		"typescript": "^5.5.4"
+	},
+	"peerDependencies": {
+		"react": "^18.0.0",
+		"react-dom": "^18.0.0"
+	},
+	"dependencies": {
+		"custom-event-polyfill": "^1.0.6",
+		"pdfjs-dist": "2.5.207",
+		"prop-types": "^15.8.1"
+	},
+	"jest": {
+		"transform": {
+			".(ts|tsx)": "ts-jest"
+		},
+		"setupFiles": [
+			"raf/polyfill",
+			"<rootDir>/__tests__/setup/setupTest.ts"
+		],
+		"testMatch": [
+			"<rootDir>/__tests__/**/?(*.)(spec|test).ts?(x)"
+		],
+		"moduleNameMapper": {
+			"\\.(css|scss)$": "<rootDir>/__mocks__/styleMock.ts"
+		},
+		"moduleFileExtensions": [
+			"ts",
+			"tsx",
+			"js",
+			"json"
+		],
+		"coverageDirectory": "<rootDir>/__tests__/coverage"
+	}
 }

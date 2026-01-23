@@ -2,9 +2,8 @@ import React, { PureComponent, RefObject } from 'react';
 import PdfRenderer, { RendererDocumentPosition } from './PdfRenderer';
 import './PdfMultiViewer.scss';
 import { I18nDataRenderer } from './I18nContext';
-import { PDFDocumentProxy } from 'pdfjs-dist';
-
-const PdfjsLib = require('pdfjs-dist/build/pdf');
+import type { PDFDocumentProxy } from 'pdfjs-dist';
+import * as PdfjsLib from 'pdfjs-dist';
 
 const initialState = {
   files: [],

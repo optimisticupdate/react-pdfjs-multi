@@ -7,8 +7,8 @@
     "experimentalDecorators": false,
     "esModuleInterop": true,
     "importHelpers": true,
-    "jsx": "react",
-    "lib": ["es2015", "dom"],
+    "jsx": "react-jsx",
+    "lib": ["es2022", "dom"],
     "module": "esnext",
     "moduleResolution": "node",
     "noFallthroughCasesInSwitch": true,
@@ -24,7 +24,7 @@
     "strict": true,
     "strictNullChecks": true,
     "stripInternal": true,
-    "target": "es5"
+    "target": "es2022"
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules"]

@@ -2,7 +2,7 @@
 set -o errexit
 
 # config
-git config --global user.email "marcus.klein@live.com"
+git config --global user.email "marcus@cj5.io"
 git config --global user.name "Travis CI"
 
 # build
