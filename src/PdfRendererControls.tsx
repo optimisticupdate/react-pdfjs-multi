@@ -1,4 +1,4 @@
-import React, { Fragment, SFC } from 'react';
+import { Fragment } from 'react';
 import ZoomSelectBox from './ZoomSelectBox';
 import './PdfRendererControls.scss';
 import { I18nContext } from './I18nContext';
@@ -15,7 +15,7 @@ type Props = {
   setScale: (scale: number) => void;
 };
 
-const PdfControls: SFC<Props> = ({
+const PdfControls = ({
   autoZoom,
   downloadBtn,
   onDownload,
@@ -25,7 +25,7 @@ const PdfControls: SFC<Props> = ({
   onRotateLeft,
   scale,
   setScale,
-}) => (
+}: Props) => (
   <div className="renderer-controls">
     <div>
       <I18nContext.Consumer>
@@ -35,39 +35,43 @@ const PdfControls: SFC<Props> = ({
               className="renderer-controls-button"
               type="button"
               onClick={onZoomOut}
+              aria-label={scaleDown}
             >
-              <span className="zoom-out-label">{scaleDown}</span>
+              <span className="zoom-out-label" aria-hidden="true" />
             </button>
             <div className="split-button-seperator" />
             <button
               className="renderer-controls-button"
               type="button"
               onClick={onZoomIn}
+              aria-label={scaleUp}
             >
-              <span className="zoom-in-label">{scaleUp}</span>
+              <span className="zoom-in-label" aria-hidden="true" />
             </button>
           </div>
         )}
       </I18nContext.Consumer>
       <ZoomSelectBox autoZoom={autoZoom} scale={scale} setScale={setScale} />
       <I18nContext.Consumer>
-        {({ scaleDown, scaleUp, download }) => (
+        {({ rotateLeft, rotateRight, download }) => (
           <Fragment>
             <div className="button-group">
               <button
                 className="renderer-controls-button"
                 type="button"
                 onClick={onRotateLeft}
+                aria-label={rotateLeft}
               >
-                <span className="rotate-left-label">{scaleDown}</span>
+                <span className="rotate-left-label" aria-hidden="true" />
               </button>
               <div className="split-button-seperator" />
               <button
                 className="renderer-controls-button"
                 type="button"
                 onClick={onRotateRight}
+                aria-label={rotateRight}
               >
-                <span className="rotate-right-label">{scaleUp}</span>
+                <span className="rotate-right-label" aria-hidden="true" />
               </button>
             </div>
             {downloadBtn && (
@@ -76,8 +80,9 @@ const PdfControls: SFC<Props> = ({
                   className="renderer-controls-button"
                   type="button"
                   onClick={onDownload}
+                  aria-label={download}
                 >
-                  <span className="download-label">{download}</span>
+                  <span className="download-label" aria-hidden="true" />
                 </button>
               </div>
             )}

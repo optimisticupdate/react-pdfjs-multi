@@ -1,15 +1,27 @@
-.renderer-controls {
-  height: 32px;
-  box-shadow: inset 0 1px 1px hsla(0, 0%, 0%, 0.15),
+:where(.renderer-controls) {
+  --pdfjs-multi-controls-height: 32px;
+  --pdfjs-multi-texture: none;
+  --pdfjs-multi-controls-bg: #474747;
+  --pdfjs-multi-controls-text: hsla(0, 0%, 100%, 0.8);
+  --pdfjs-multi-controls-shadow: inset 0 1px 1px hsla(0, 0%, 0%, 0.15),
     inset 0 -1px 0 hsla(0, 0%, 100%, 0.05), 0 1px 0 hsla(0, 0%, 0%, 0.15),
     0 1px 1px hsla(0, 0%, 0%, 0.1);
-  background-color: #474747;
-  background-image: url('assets/texture.png'),
+  --pdfjs-multi-control-icon-zoom-out: "-";
+  --pdfjs-multi-control-icon-zoom-in: "+";
+  --pdfjs-multi-control-icon-rotate-right: "R";
+  --pdfjs-multi-control-icon-rotate-left: "L";
+  --pdfjs-multi-control-icon-download: "DL";
+
+  height: var(--pdfjs-multi-controls-height);
+  box-shadow: var(--pdfjs-multi-controls-shadow);
+  background-color: var(--pdfjs-multi-controls-bg);
+  background-image: var(--pdfjs-multi-texture),
     linear-gradient(hsla(0, 0%, 32%, 0.99), hsla(0, 0%, 27%, 0.95));
   display: flex;
-  flex: 0 0 32px;
+  flex: 0 0 var(--pdfjs-multi-controls-height);
   justify-content: space-around;
   z-index: 2;
+  font: inherit;
 
   .button-group {
     padding: 4px 2px 4px 0;
@@ -62,20 +74,18 @@
       padding: 2px 6px 0;
       border: 1px solid transparent;
       border-radius: 2px;
-      color: hsla(0, 0%, 100%, 0.8);
+      color: var(--pdfjs-multi-controls-text);
       font-size: 12px;
       line-height: 14px;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
       user-select: none;
-      cursor: default;
+      cursor: pointer;
       transition-property: background-color, border-color, box-shadow;
       transition-duration: 150ms;
       transition-timing-function: ease;
       background: none;
       width: 32px;
       height: 25px;
+      font: inherit;
 
       &:first-child {
         margin: 0;
@@ -111,124 +121,48 @@
           hsla(0, 0%, 0%, 0.42);
       }
 
-      .zoom-out-label {
-        display: inline-block;
-        width: 0;
-        height: 0;
-        overflow: hidden;
-
-        &:before {
-          position: absolute;
-          display: inline-block;
-          top: 4px;
-          left: 7px;
-
-          content: url('assets/toolbarButton-zoomOut.png');
-
-          @media screen and (-webkit-min-device-pixel-ratio: 2),
-            screen and (min-resolution: 2dppx) {
-            content: url('assets/toolbarButton-zoomOut@2x.png');
-            transform: scale(0.5);
-            top: -5px;
-            left: -1px;
-          }
-        }
-      }
-
-      .zoom-in-label {
-        display: inline-block;
-        width: 0;
-        height: 0;
-        overflow: hidden;
-
-        &:before {
-          position: absolute;
-          display: inline-block;
-          top: 4px;
-          left: 7px;
-
-          content: url('assets/toolbarButton-zoomIn.png');
-
-          @media screen and (-webkit-min-device-pixel-ratio: 2),
-            screen and (min-resolution: 2dppx) {
-            content: url('assets/toolbarButton-zoomIn@2x.png');
-            transform: scale(0.5);
-            top: -5px;
-            left: -1px;
-          }
-        }
-      }
-
-      .rotate-right-label {
-        display: inline-block;
-        width: 0;
-        height: 0;
-        overflow: hidden;
-
-        &:before {
-          position: absolute;
-          display: inline-block;
-          top: 4px;
-          left: 7px;
-
-          content: url('assets/secondaryToolbarButton-rotateCw.png');
-
-          @media screen and (-webkit-min-device-pixel-ratio: 2),
-            screen and (min-resolution: 2dppx) {
-            content: url('assets/secondaryToolbarButton-rotateCw@2x.png');
-            transform: scale(0.5);
-            top: -5px;
-            left: -1px;
-          }
-        }
-      }
-
-      .rotate-left-label {
-        display: inline-block;
-        width: 0;
-        height: 0;
-        overflow: hidden;
-
-        &:before {
-          position: absolute;
-          display: inline-block;
-          top: 4px;
-          left: 7px;
-
-          content: url('assets/secondaryToolbarButton-rotateCcw.png');
-
-          @media screen and (-webkit-min-device-pixel-ratio: 2),
-            screen and (min-resolution: 2dppx) {
-            content: url('assets/secondaryToolbarButton-rotateCcw@2x.png');
-            transform: scale(0.5);
-            top: -5px;
-            left: -1px;
-          }
-        }
-      }
-
+      .zoom-out-label,
+      .zoom-in-label,
+      .rotate-right-label,
+      .rotate-left-label,
       .download-label {
-        display: inline-block;
-        width: 0;
-        height: 0;
-        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        text-transform: uppercase;
+      }
 
-        &:before {
-          position: absolute;
-          display: inline-block;
-          top: 4px;
-          left: 7px;
+      .zoom-out-label:before,
+      .zoom-in-label:before,
+      .rotate-right-label:before,
+      .rotate-left-label:before,
+      .download-label:before {
+        display: block;
+      }
 
-          content: url('assets/toolbarButton-download.png');
+      .zoom-out-label:before {
+        content: var(--pdfjs-multi-control-icon-zoom-out);
+      }
 
-          @media screen and (-webkit-min-device-pixel-ratio: 2),
-            screen and (min-resolution: 2dppx) {
-            content: url('assets/toolbarButton-download@2x.png');
-            transform: scale(0.5);
-            top: -5px;
-            left: -1px;
-          }
-        }
+      .zoom-in-label:before {
+        content: var(--pdfjs-multi-control-icon-zoom-in);
+      }
+
+      .rotate-right-label:before {
+        content: var(--pdfjs-multi-control-icon-rotate-right);
+      }
+
+      .rotate-left-label:before {
+        content: var(--pdfjs-multi-control-icon-rotate-left);
+      }
+
+      .download-label:before {
+        content: var(--pdfjs-multi-control-icon-download);
       }
     }
   }

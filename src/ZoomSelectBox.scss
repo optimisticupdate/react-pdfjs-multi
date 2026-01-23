@@ -1,24 +1,33 @@
-.dropdown-toolbar-container {
+:where(.dropdown-toolbar-container) {
+  --pdfjs-multi-select-border: hsla(0, 0%, 0%, 0.35);
+  --pdfjs-multi-select-border-sides: hsla(0, 0%, 0%, 0.32)
+    hsla(0, 0%, 0%, 0.38) hsla(0, 0%, 0%, 0.42);
+  --pdfjs-multi-select-text: hsla(0, 0%, 100%, 0.8);
+  --pdfjs-multi-select-bg: rgba(0, 0, 0, 0);
+  --pdfjs-multi-select-option-bg: hsl(0, 0%, 24%);
+  --pdfjs-multi-select-shadow: 0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
+    0 0 1px hsla(0, 0%, 100%, 0.15) inset, 0 1px 0 hsla(0, 0%, 100%, 0.05);
+  --pdfjs-multi-select-icon: none;
+
   display: inline-flex;
   border-radius: 2px;
-  color: hsla(0, 0%, 100%, 0.8);
+  color: var(--pdfjs-multi-select-text);
   font-size: 12px;
   line-height: 14px;
   user-select: none;
-  cursor: default;
+  cursor: pointer;
   transition-property: background-color, border-color, box-shadow;
   transition-duration: 150ms;
   transition-timing-function: ease;
-  border: 1px solid hsla(0, 0%, 0%, 0.35);
-  border-color: hsla(0, 0%, 0%, 0.32) hsla(0, 0%, 0%, 0.38)
-    hsla(0, 0%, 0%, 0.42);
-  box-shadow: 0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
-    0 0 1px hsla(0, 0%, 100%, 0.15) inset, 0 1px 0 hsla(0, 0%, 100%, 0.05);
+  border: 1px solid var(--pdfjs-multi-select-border);
+  border-color: var(--pdfjs-multi-select-border-sides);
+  box-shadow: var(--pdfjs-multi-select-shadow);
+  font: inherit;
 
   .dropdown-toolbar {
     padding: 1px 0;
     margin: 0;
-    background: url('assets/toolbarButton-menuArrows.png') no-repeat;
+    background: var(--pdfjs-multi-select-icon) no-repeat;
     background-position: 95%;
     width: 160px;
     overflow: hidden;
@@ -55,10 +64,11 @@
     margin: 0;
     padding: 3px 2px 2px;
     border: none;
-    background: rgba(0, 0, 0, 0);
+    background: var(--pdfjs-multi-select-bg);
+    font: inherit;
 
     option {
-      background: hsl(0, 0%, 24%);
+      background: var(--pdfjs-multi-select-option-bg);
     }
 
     &:focus::-ms-value {
@@ -67,10 +77,8 @@
 
     &::-ms-expand {
       display: none;
-      background: rgba(0, 0, 0, 0);
+      background: var(--pdfjs-multi-select-bg);
       color: hsl(0, 0%, 95%);
-      -webkit-border-radius: 5px;
-      -moz-border-radius: 5px;
       border-radius: 5px;
       padding: 5px;
     }

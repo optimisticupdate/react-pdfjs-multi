@@ -5,7 +5,6 @@ import 'pdfjs-dist/web/pdf_viewer.css';
 import './PdfRenderer.scss';
 import { I18nDataRenderer, defaultI18n, I18nContext } from './I18nContext';
 import { getPDFFileNameFromURL } from './lib/filenameHelper';
-import { PDFViewer, DownloadManager, EventBus } from 'pdfjs-dist/web/pdf_viewer';
 
 const roundToNearest = (numToRound: number, numToRoundTo: number) =>
   Math.round(numToRound / numToRoundTo) * numToRoundTo;
@@ -51,6 +50,7 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
   container: RefObject<HTMLDivElement>;
   pdfViewer: any;
   downloadManager: any;
+  viewerModuleLoaded: boolean = false;
 
   static defaultProps: DefaultProps = {
     activeIndex: '0',
@@ -68,13 +68,24 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
     super(props);
     this.container = React.createRef();
     this.pdfViewer = null;
-    this.downloadManager = new DownloadManager({
-      disableCreateObjectURL: false,
-    });
+    this.downloadManager = null;
   }
 
   async componentDidMount() {
     const { autoZoom, pdfDoc } = this.props;
+    this.viewerModuleLoaded = true;
+    const { PdfjsLib } = await import('./pdfjsLib');
+    globalThis.pdfjsLib = PdfjsLib;
+    const viewerModule =
+      (globalThis as { __pdfjsViewer?: typeof import('pdfjs-dist/web/pdf_viewer.mjs') })
+        .__pdfjsViewer ?? (await import('pdfjs-dist/web/pdf_viewer.mjs'));
+    const { PDFViewer, DownloadManager, EventBus } = viewerModule;
+
+    this.downloadManager = new DownloadManager();
+
+    if (!this.container.current) {
+      return;
+    }
 
     this.pdfViewer = new PDFViewer({
       container: this.container.current,
@@ -94,6 +105,7 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
 
   componentDidUpdate(prevProps: Props) {
     const { pdfDoc, pdfChangeHook } = this.props;
+    if (!this.pdfViewer) return;
 
     if (pdfDoc !== prevProps.pdfDoc) {
       if (typeof pdfChangeHook === 'function') {
@@ -239,7 +251,9 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
 
     try {
       const data = await this.props.pdfDoc.getData();
-      const blob = new Blob([data], { type: 'application/pdf' });
+      const blob = new Blob([data as unknown as BlobPart], {
+        type: 'application/pdf',
+      });
       this.downloadManager.download(blob, url, filename);
     } catch (e) {
       downloadByUrl();
@@ -251,7 +265,7 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
     const { autoZoom, controls, downloadBtn, i18nData } = this.props;
 
     return (
-      <div className="renderer-container">
+      <div className="pdfjs-multi renderer-container">
         {controls && (
           <I18nContext.Provider value={{ ...defaultI18n, ...i18nData! }}>
             <PdfRendererControls
@@ -267,16 +281,18 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
             />
           </I18nContext.Provider>
         )}
-        <div
-          ref={this.container}
-          className={`renderer-target-container ${
-            !controls ? 'no-controls' : ''
-          } `}
-        >
+        <div className="renderer-stage">
           <div
-            id="viewer"
-            className={`pdfViewer ${isLoading ? 'hidden' : ''}`}
-          />
+            ref={this.container}
+            className={`renderer-target-container ${
+              !controls ? 'no-controls' : ''
+            } `}
+          >
+            <div
+              id="viewer"
+              className={`pdfViewer ${isLoading ? 'hidden' : ''}`}
+            />
+          </div>
         </div>
       </div>
     );

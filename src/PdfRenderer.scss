@@ -1,19 +1,31 @@
-.renderer-container {
+:where(.renderer-container) {
+  --pdfjs-multi-texture: none;
+  --pdfjs-multi-bg: #404040;
+
   height: 100%;
-  background-color: #404040;
-  background-image: url('assets/texture.png');
+  min-height: var(--pdfjs-multi-renderer-min-height, 360px);
+  background-color: var(--pdfjs-multi-bg);
+  background-image: var(--pdfjs-multi-texture);
   display: flex;
   flex: 1;
   flex-direction: column;
+  position: relative;
 }
 
-.renderer-target-container {
-  overflow: auto;
+:where(.renderer-stage) {
   flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+:where(.renderer-target-container) {
+  overflow: auto;
+  position: absolute;
+  inset: 0;
   z-index: 1;
 }
 
-.pdfViewer {
+:where(.pdfViewer) {
   &.hidden {
     visibility: hidden;
   }

@@ -1,5 +1,4 @@
-import React, { PureComponent } from 'react';
-import PropTypes from 'prop-types';
+import { PureComponent } from 'react';
 import './lib/resizeAutoZoomEvent';
 import './ZoomSelectBox.scss';
 import { I18nDataRenderer, I18nContext } from './I18nContext';
@@ -11,11 +10,6 @@ type Props = {
 };
 
 class ZoomSelectBox extends PureComponent<Props, {}> {
-  static propTypes = {
-    scale: PropTypes.number.isRequired,
-    setScale: PropTypes.func.isRequired,
-  };
-
   createSelectOptions = ({ originalSize, zoom }: I18nDataRenderer) => [
     {
       id: 'automated',

@@ -3,7 +3,7 @@ import PdfRenderer, { RendererDocumentPosition } from './PdfRenderer';
 import './PdfMultiViewer.scss';
 import { I18nDataRenderer } from './I18nContext';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import * as PdfjsLib from 'pdfjs-dist';
+import { PdfjsLib } from './pdfjsLib';
 
 const initialState = {
   files: [],
@@ -50,11 +50,11 @@ type DefaultProps = {
   controls?: boolean;
   startIndex?: string;
   i18nData?: I18nData;
+  workerSrc?: string;
 };
 
 export default class PdfMultiViewer extends PureComponent<Props, {}> {
   state: State = initialState;
-  worker: any;
   viewerContainer: RefObject<HTMLDivElement>;
 
   static defaultProps: DefaultProps = {
@@ -69,10 +69,9 @@ export default class PdfMultiViewer extends PureComponent<Props, {}> {
   constructor(props: Props) {
     super(props);
 
-    PdfjsLib.GlobalWorkerOptions.workerSrc =
-      '//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.5.207/pdf.worker.js';
-
-    this.worker = new PdfjsLib.PDFWorker('pdf-viewer');
+    if (props.workerSrc) {
+      PdfjsLib.GlobalWorkerOptions.workerSrc = props.workerSrc;
+    }
 
     this.viewerContainer = React.createRef();
 
@@ -94,7 +93,6 @@ export default class PdfMultiViewer extends PureComponent<Props, {}> {
     this.state.files.forEach(async (file, index) => {
       const pdfDoc = await PdfjsLib.getDocument({
         url: file.source,
-        worker: this.worker,
       }).promise;
 
       this.setState((state: State) => ({
@@ -190,7 +188,6 @@ export default class PdfMultiViewer extends PureComponent<Props, {}> {
 
   componentWillUnmount() {
     window.removeEventListener('resizeAutoZoom', this.onResizeEvent);
-    this.worker.destroy();
   }
 
   render() {
@@ -199,13 +196,15 @@ export default class PdfMultiViewer extends PureComponent<Props, {}> {
     const { autoZoom, controls, i18nData } = this.props;
 
     return (
-      <div className="pdf-multi-viewer" ref={this.viewerContainer}>
+      <div className="pdfjs-multi pdf-multi-viewer" ref={this.viewerContainer}>
         <div className="pdf-multi-viewer-option-bar">
           <button
             className={`viewer-controls-button${listVisible ? ' toggled' : ''}`}
             onClick={this.toggleList}
+            type="button"
+            aria-label="Toggle list"
           >
-            <span className="toggle-list-label">Toggle list</span>
+            <span className="toggle-list-label" aria-hidden="true" />
           </button>
         </div>
         <ul
