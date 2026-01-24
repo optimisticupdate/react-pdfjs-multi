@@ -159,10 +159,12 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
+          mkdir -p /tmp/gh-pages
+          cp -R apps/example/dist/. /tmp/gh-pages/
           git checkout --orphan gh-pages
           git rm -rf .
           git clean -fdx
-          cp -R apps/example/dist/* .
+          cp -R /tmp/gh-pages/. .
           touch .nojekyll
           git add .
           git commit -m "docs: deploy gh-pages for ${TAG}"
