@@ -1,0 +1,64 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { vi } from 'vitest';
+import type { PDFDocumentProxy } from 'pdfjs-dist';
+import PdfMultiViewer from './PdfMultiViewer';
+
+const getDocumentMock = vi.hoisted(() => vi.fn());
+
+vi.mock('./pdfjsLib', () => ({
+  PdfjsLib: {
+    getDocument: getDocumentMock,
+    GlobalWorkerOptions: { workerSrc: '' },
+  },
+}));
+
+vi.mock('./PdfRenderer', () => ({
+  default: ({ activeIndex }: { activeIndex: string }) => (
+    <div data-testid="pdf-renderer" data-active={activeIndex} />
+  ),
+}));
+
+describe('PdfMultiViewer', () => {
+  beforeEach(() => {
+    getDocumentMock.mockReset();
+  });
+
+  it('renders list items and loads pdf documents', async () => {
+    const pdfDoc = { numPages: 3 } as unknown as PDFDocumentProxy;
+
+    getDocumentMock.mockReturnValue({
+      promise: Promise.resolve(pdfDoc),
+    });
+
+    render(
+      <PdfMultiViewer
+        pdfs={['/first.pdf', { title: 'Report', source: '/second.pdf' }]}
+      />,
+    );
+
+    expect(screen.getByText('/first.pdf')).toBeInTheDocument();
+    expect(screen.getByText('Report')).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(screen.getAllByText('Pages: 3')).toHaveLength(2);
+    });
+
+    expect(screen.getByTestId('pdf-renderer')).toBeInTheDocument();
+  });
+
+  it('toggles the list visibility', async () => {
+    getDocumentMock.mockReturnValue({
+      promise: Promise.resolve({ numPages: 1 } as unknown as PDFDocumentProxy),
+    });
+
+    const { container } = render(<PdfMultiViewer pdfs={['/first.pdf']} />);
+
+    const list = container.querySelector('.pdf-viewer-list');
+    expect(list).toBeInTheDocument();
+    expect(list).not.toHaveClass('hidden');
+
+    fireEvent.click(screen.getByLabelText('Toggle list'));
+
+    expect(list).toHaveClass('hidden');
+  });
+});

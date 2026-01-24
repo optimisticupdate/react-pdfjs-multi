@@ -24,8 +24,8 @@ type PdfFile = {
   title?: string;
   zoom?: number;
   rotation?: number;
-  scrollTop?: number;
-  scrollLeft?: number;
+  scrollTop?: number | null;
+  scrollLeft?: number | null;
   source: string;
   pdfProxy: PDFDocumentProxy | null;
 };

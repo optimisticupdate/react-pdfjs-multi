@@ -43,8 +43,8 @@ type DefaultProps = {
   pdfChangeHook?: PdfChangeHook | null;
   zoom?: number;
   rotation?: number;
-  scrollTop?: number;
-  scrollLeft?: number;
+  scrollTop?: number | null;
+  scrollLeft?: number | null;
 };
 type PdfDocumentProxyWithTransport = PDFDocumentProxy & {
   _transport?: {
@@ -141,8 +141,11 @@ export default class PdfRenderer extends PureComponent<Props, State> {
   }
 
   autoFitScale = () => {
-    const firstPageWith = this.pdfViewer._pages[0].viewport.width;
-    const currentScale = this.pdfViewer._pages[0].scale;
+    const firstPage = this.pdfViewer?._pages?.[0];
+    if (!firstPage) return;
+
+    const firstPageWith = firstPage.viewport.width;
+    const currentScale = firstPage.scale;
     const originalWidth = firstPageWith / currentScale;
     const offsetWidth = this.container.current?.offsetWidth;
     const containerWidth =
@@ -157,6 +160,8 @@ export default class PdfRenderer extends PureComponent<Props, State> {
 
   async rePosition() {
     const { autoZoom, zoom, rotation, scrollTop, scrollLeft } = this.props;
+    if (!this.pdfViewer) return;
+
     await this.pdfViewer.firstPagePromise;
 
     if (rotation) {
@@ -178,15 +183,15 @@ export default class PdfRenderer extends PureComponent<Props, State> {
     }
   }
 
-  setScrollTop(scrollTop: number) {
+  setScrollTop(scrollTop: number | null) {
     if (this.container.current) {
-      this.container.current.scrollTop = scrollTop;
+      this.container.current.scrollTop = scrollTop ?? 0;
     }
   }
 
-  setScrollLeft(scrollLeft: number) {
+  setScrollLeft(scrollLeft: number | null) {
     if (this.container.current) {
-      this.container.current.scrollLeft = scrollLeft;
+      this.container.current.scrollLeft = scrollLeft ?? 0;
     }
   }
 
@@ -200,7 +205,9 @@ export default class PdfRenderer extends PureComponent<Props, State> {
     const nextScale = scale >= 10 ? scale : 10;
 
     this.setState(() => ({ scale: nextScale }));
-    this.pdfViewer.currentScaleValue = nextScale / 100;
+    if (this.pdfViewer) {
+      this.pdfViewer.currentScaleValue = String(nextScale / 100);
+    }
   };
 
   zoomIn = () => {
@@ -240,11 +247,15 @@ export default class PdfRenderer extends PureComponent<Props, State> {
   };
 
   rotateRight = () => {
+    if (!this.pdfViewer) return;
+
     const currentRotation = this.pdfViewer.pagesRotation;
     this.pdfViewer.pagesRotation = currentRotation + 90;
   };
 
   rotateLeft = () => {
+    if (!this.pdfViewer) return;
+
     const currentRotation = this.pdfViewer.pagesRotation;
     this.pdfViewer.pagesRotation = currentRotation - 90;
   };
@@ -262,7 +273,11 @@ export default class PdfRenderer extends PureComponent<Props, State> {
     const filename = getPDFFileNameFromURL(url);
 
     const downloadByUrl = () => {
-      this.downloadManager.downloadUrl(url, filename);
+      (
+        this.downloadManager as DownloadManager & {
+          downloadUrl: (downloadUrl: string, downloadFilename: string) => void;
+        }
+      ).downloadUrl(url, filename);
     };
 
     try {

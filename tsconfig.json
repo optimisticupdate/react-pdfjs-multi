@@ -25,8 +25,8 @@
     "strictNullChecks": true,
     "stripInternal": true,
     "target": "es2022",
-    "types": ["react", "react-dom"]
+    "types": ["react", "react-dom", "vitest/globals", "@testing-library/jest-dom"]
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "dist", "compiled"]
 }
