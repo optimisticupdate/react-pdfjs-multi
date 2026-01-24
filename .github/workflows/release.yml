@@ -45,6 +45,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Build example site
+        run: BASE_PATH="/${{ github.event.repository.name }}/" pnpm build:example
+
       - name: Package dist
         run: tar -czf "dist-${{ inputs.tag }}.tgz" dist
 
@@ -143,3 +146,18 @@ jobs:
         env:
           TAG: ${{ inputs.tag }}
           PRERELEASE: ${{ steps.meta.outputs.prerelease }}
+
+      - name: Deploy GitHub Pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout --orphan gh-pages
+          git rm -rf .
+          cp -R apps/example/dist/* .
+          touch .nojekyll
+          git add .
+          git commit -m "docs: deploy gh-pages for ${TAG}"
+          git push -f origin gh-pages
