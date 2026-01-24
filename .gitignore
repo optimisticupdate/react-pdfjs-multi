@@ -35,6 +35,7 @@ build/Release
 # Dependency directories
 node_modules/
 jspm_packages/
+.pnpm-store/
 
 # TypeScript v1 declaration files
 typings/
@@ -61,6 +62,9 @@ typings/
 .next
 
 dist
+examples/dist
+.vite
+.tsdown-cache
 
 .DS_STORE
 

@@ -1,0 +1,238 @@
+:where(.pdf-multi-viewer) {
+  --pdfjs-multi-texture: url("./assets/texture.png");
+  --pdfjs-multi-bg: #404040;
+  --pdfjs-multi-text: #fff;
+  --pdfjs-multi-surface: #565656;
+  --pdfjs-multi-surface-active: #474747;
+  --pdfjs-multi-muted-text: #cecece;
+  --pdfjs-multi-divider: rgba(53, 52, 52, 0.81);
+  --pdfjs-multi-list-width: 300px;
+  --pdfjs-multi-list-item-padding: 25px 35px;
+  --pdfjs-multi-option-bar-height: 33px;
+  --pdfjs-multi-option-bar-padding: 4px 2px 4px 10px;
+  --pdfjs-multi-min-height: 360px;
+  --pdfjs-multi-renderer-min-height: calc(
+    var(--pdfjs-multi-min-height) -
+    var(--pdfjs-multi-option-bar-height)
+  );
+  --pdfjs-multi-toolbar-button-color: hsla(0, 0%, 100%, 0.8);
+  --pdfjs-multi-toolbar-button-size: 32px;
+  --pdfjs-multi-toolbar-button-height: 25px;
+  --pdfjs-multi-control-icon-size: 16px;
+  --pdfjs-multi-control-icon-toggle-list: image-set(
+    url("./assets/toolbarButton-sidebarToggle.png") 1x,
+    url("./assets/toolbarButton-sidebarToggle@2x.png") 2x
+  );
+
+  background-color: var(--pdfjs-multi-bg);
+  background-image: var(--pdfjs-multi-texture);
+  height: 100%;
+  max-height: 100%;
+  min-height: var(--pdfjs-multi-min-height);
+  color: var(--pdfjs-multi-text);
+  position: relative;
+  font: inherit;
+
+  .pdf-multi-viewer-option-bar {
+    padding: var(--pdfjs-multi-option-bar-padding);
+  }
+
+  .viewer-controls-button {
+    position: relative;
+    min-width: 16px;
+    padding: 2px 6px 0;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: var(--pdfjs-multi-toolbar-button-color);
+    font: inherit;
+    font-size: 12px;
+    line-height: 14px;
+    user-select: none;
+    cursor: pointer;
+    transition-property: background-color, border-color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: ease;
+    background: none;
+    width: var(--pdfjs-multi-toolbar-button-size);
+    height: var(--pdfjs-multi-toolbar-button-height);
+
+    &:first-child {
+      margin: 0;
+      margin-right: -1px;
+      border-top-left-radius: 2px;
+      border-bottom-left-radius: 2px;
+      border-right-color: transparent;
+    }
+
+    &:last-child {
+      position: relative;
+      margin: 0;
+      margin-left: -1px;
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+      border-left-color: transparent;
+    }
+
+    &:hover,
+    &:focus {
+      outline: 0;
+      background-color: hsla(0, 0%, 0%, 0.2);
+      box-shadow:
+        0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
+        0 0 1px hsla(0, 0%, 100%, 0.15) inset,
+        0 0 1px hsla(0, 0%, 0%, 0.05);
+      z-index: 199;
+      background-image: linear-gradient(
+        hsla(0, 0%, 100%, 0.05),
+        hsla(0, 0%, 100%, 0)
+      );
+      background-clip: padding-box;
+      border: 1px solid hsla(0, 0%, 0%, 0.35);
+      border-color: hsla(0, 0%, 0%, 0.32) hsla(0, 0%, 0%, 0.38)
+        hsla(0, 0%, 0%, 0.42);
+    }
+
+    &.toggled {
+      background-color: hsla(0, 0%, 0%, 0.3);
+      background-image: linear-gradient(
+        hsla(0, 0%, 100%, 0.05),
+        hsla(0, 0%, 100%, 0)
+      );
+      border-color: hsla(0, 0%, 0%, 0.4) hsla(0, 0%, 0%, 0.45)
+        hsla(0, 0%, 0%, 0.5);
+      box-shadow:
+        0 1px 1px hsla(0, 0%, 0%, 0.1) inset,
+        0 0 1px hsla(0, 0%, 0%, 0.2) inset,
+        0 1px 0 hsla(0, 0%, 100%, 0.05);
+    }
+
+    .toggle-list-label {
+      display: inline-flex;
+      width: var(--pdfjs-multi-control-icon-size);
+      height: var(--pdfjs-multi-control-icon-size);
+
+      &:before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 100%;
+        background-image: var(--pdfjs-multi-control-icon-toggle-list);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100% 100%;
+      }
+    }
+  }
+
+  .pdf-viewer-list {
+    float: left;
+    background-color: var(--pdfjs-multi-surface);
+    background-image: var(--pdfjs-multi-texture);
+    min-width: var(--pdfjs-multi-list-width);
+    max-width: var(--pdfjs-multi-list-width);
+    width: var(--pdfjs-multi-list-width);
+    height: calc(100% - var(--pdfjs-multi-option-bar-height));
+    max-height: calc(100% - var(--pdfjs-multi-option-bar-height));
+    min-height: var(--pdfjs-multi-renderer-min-height);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    transition: margin-left 0.5s;
+    position: relative;
+    z-index: 2;
+
+    &.overlay {
+      position: absolute;
+      top: var(--pdfjs-multi-option-bar-height);
+      z-index: 3;
+      height: calc(100% - var(--pdfjs-multi-option-bar-height));
+      max-height: calc(100% - var(--pdfjs-multi-option-bar-height));
+      min-height: var(--pdfjs-multi-renderer-min-height);
+      max-width: 100%;
+      min-width: 100%;
+    }
+
+    &.hidden {
+      margin-left: calc(-1 * var(--pdfjs-multi-list-width));
+
+      &.overlay {
+        margin-left: -100%;
+      }
+    }
+  }
+
+  .pdf-viewer-list-item {
+    padding: 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--pdfjs-multi-divider);
+    cursor: pointer;
+    user-select: none;
+    background-color: var(--pdfjs-multi-surface);
+    opacity: 0.4;
+
+    .pdf-viewer-list-item-button {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: var(--pdfjs-multi-list-item-padding);
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: inherit;
+    }
+
+    &.loaded {
+      opacity: 1;
+
+      &.active {
+        background-color: var(--pdfjs-multi-surface-active);
+      }
+    }
+
+    &.active {
+      background-color: var(--pdfjs-multi-surface-active);
+      opacity: 0.8;
+    }
+  }
+
+  .pdf-viewer-list-item-meta {
+    font-size: 12px;
+    margin-top: 15px;
+    color: var(--pdfjs-multi-muted-text);
+  }
+
+  .pdf-viewer-multi-renderer {
+    width: 100%;
+    height: calc(100% - var(--pdfjs-multi-option-bar-height));
+    min-height: var(--pdfjs-multi-renderer-min-height);
+    position: relative;
+    z-index: 1;
+  }
+
+  .pdf-viewer-loading {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--pdfjs-multi-muted-text);
+    font-size: 14px;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .pdf-viewer-loading-spinner {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-top-color: var(--pdfjs-multi-text);
+    animation: pdfjs-multi-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes pdfjs-multi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

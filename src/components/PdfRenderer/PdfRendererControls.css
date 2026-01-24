@@ -1,0 +1,206 @@
+:where(.renderer-controls) {
+  --pdfjs-multi-controls-height: 32px;
+  --pdfjs-multi-texture: url("./assets/texture.png");
+  --pdfjs-multi-controls-bg: #474747;
+  --pdfjs-multi-controls-text: hsla(0, 0%, 100%, 0.8);
+  --pdfjs-multi-controls-shadow:
+    inset 0 1px 1px hsla(0, 0%, 0%, 0.15),
+    inset 0 -1px 0 hsla(0, 0%, 100%, 0.05), 0 1px 0 hsla(0, 0%, 0%, 0.15),
+    0 1px 1px hsla(0, 0%, 0%, 0.1);
+  --pdfjs-multi-control-icon-size: 16px;
+  --pdfjs-multi-control-icon-zoom-out: image-set(
+    url("./assets/toolbarButton-zoomOut.png") 1x,
+    url("./assets/toolbarButton-zoomOut@2x.png") 2x
+  );
+  --pdfjs-multi-control-icon-zoom-in: image-set(
+    url("./assets/toolbarButton-zoomIn.png") 1x,
+    url("./assets/toolbarButton-zoomIn@2x.png") 2x
+  );
+  --pdfjs-multi-control-icon-rotate-right: image-set(
+    url("./assets/secondaryToolbarButton-rotateCw.png") 1x,
+    url("./assets/secondaryToolbarButton-rotateCw@2x.png") 2x
+  );
+  --pdfjs-multi-control-icon-rotate-left: image-set(
+    url("./assets/secondaryToolbarButton-rotateCcw.png") 1x,
+    url("./assets/secondaryToolbarButton-rotateCcw@2x.png") 2x
+  );
+  --pdfjs-multi-control-icon-download: image-set(
+    url("./assets/toolbarButton-download.png") 1x,
+    url("./assets/toolbarButton-download@2x.png") 2x
+  );
+
+  height: var(--pdfjs-multi-controls-height);
+  box-shadow: var(--pdfjs-multi-controls-shadow);
+  background-color: var(--pdfjs-multi-controls-bg);
+  background-image:
+    var(--pdfjs-multi-texture),
+    linear-gradient(hsla(0, 0%, 32%, 0.99), hsla(0, 0%, 27%, 0.95));
+  display: flex;
+  flex: 0 0 var(--pdfjs-multi-controls-height);
+  align-items: center;
+  justify-content: space-around;
+  z-index: 2;
+  font: inherit;
+
+  > div {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 4px;
+  }
+
+  .button-group {
+    padding: 4px 2px 4px 0;
+    display: inline-flex;
+    position: relative;
+
+    &:last-child {
+      margin-left: 2px;
+    }
+
+    &:hover {
+      .split-button-seperator {
+        padding: 12px 0;
+        margin: 1px 0;
+        box-shadow: 0 0 0 1px hsla(0, 0%, 100%, 0.03);
+        transition-property: padding;
+        transition-duration: 10ms;
+        transition-timing-function: ease;
+      }
+
+      .renderer-controls-button {
+        outline: 0;
+        box-shadow:
+          0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
+          0 0 1px hsla(0, 0%, 100%, 0.15) inset,
+          0 0 1px hsla(0, 0%, 0%, 0.05);
+        z-index: 199;
+        background-image: linear-gradient(
+          hsla(0, 0%, 100%, 0.05),
+          hsla(0, 0%, 100%, 0)
+        );
+        background-clip: padding-box;
+        border: 1px solid hsla(0, 0%, 0%, 0.35);
+        border-color: hsla(0, 0%, 0%, 0.32) hsla(0, 0%, 0%, 0.38)
+          hsla(0, 0%, 0%, 0.42);
+      }
+    }
+
+    .split-button-seperator {
+      padding: 8px 0;
+      width: 1px;
+      background-color: hsla(0, 0%, 0%, 0.5);
+      z-index: 99;
+      box-shadow: 0 0 0 1px hsla(0, 0%, 100%, 0.08);
+      display: inline-block;
+      margin: 5px 0;
+    }
+
+    .renderer-controls-button {
+      position: relative;
+      min-width: 16px;
+      padding: 2px 6px 0;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      color: var(--pdfjs-multi-controls-text);
+      font: inherit;
+      font-size: 12px;
+      line-height: 14px;
+      user-select: none;
+      cursor: pointer;
+      transition-property: background-color, border-color, box-shadow;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
+      background: none;
+      width: 32px;
+      height: 25px;
+
+      &:first-child {
+        margin: 0;
+        margin-right: -1px;
+        border-top-left-radius: 2px;
+        border-bottom-left-radius: 2px;
+        border-right-color: transparent;
+      }
+
+      &:last-child {
+        position: relative;
+        margin: 0;
+        margin-left: -1px;
+        border-top-right-radius: 2px;
+        border-bottom-right-radius: 2px;
+        border-left-color: transparent;
+      }
+
+      &:hover,
+      &:focus {
+        outline: 0;
+        background-color: hsla(0, 0%, 0%, 0.2);
+        box-shadow:
+          0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
+          0 0 1px hsla(0, 0%, 100%, 0.15) inset,
+          0 0 1px hsla(0, 0%, 0%, 0.05);
+        z-index: 199;
+        background-image: linear-gradient(
+          hsla(0, 0%, 100%, 0.05),
+          hsla(0, 0%, 100%, 0)
+        );
+        background-clip: padding-box;
+        border: 1px solid hsla(0, 0%, 0%, 0.35);
+        border-color: hsla(0, 0%, 0%, 0.32) hsla(0, 0%, 0%, 0.38)
+          hsla(0, 0%, 0%, 0.42);
+      }
+
+      .zoom-out-label,
+      .zoom-in-label,
+      .rotate-right-label,
+      .rotate-left-label,
+      .download-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .zoom-out-label:before,
+      .zoom-in-label:before,
+      .rotate-right-label:before,
+      .rotate-left-label:before,
+      .download-label:before {
+        content: "";
+        display: block;
+        width: var(--pdfjs-multi-control-icon-size);
+        height: var(--pdfjs-multi-control-icon-size);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: var(--pdfjs-multi-control-icon-size)
+          var(--pdfjs-multi-control-icon-size);
+      }
+
+      .zoom-out-label:before {
+        background-image: var(--pdfjs-multi-control-icon-zoom-out);
+      }
+
+      .zoom-in-label:before {
+        background-image: var(--pdfjs-multi-control-icon-zoom-in);
+      }
+
+      .rotate-right-label:before {
+        background-image: var(--pdfjs-multi-control-icon-rotate-right);
+      }
+
+      .rotate-left-label:before {
+        background-image: var(--pdfjs-multi-control-icon-rotate-left);
+      }
+
+      .download-label:before {
+        background-image: var(--pdfjs-multi-control-icon-download);
+      }
+    }
+  }
+}

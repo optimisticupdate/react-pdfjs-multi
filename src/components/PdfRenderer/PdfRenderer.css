@@ -1,0 +1,32 @@
+:where(.renderer-container) {
+  --pdfjs-multi-texture: url("./assets/texture.png");
+  --pdfjs-multi-bg: #404040;
+
+  height: 100%;
+  min-height: var(--pdfjs-multi-renderer-min-height, 360px);
+  background-color: var(--pdfjs-multi-bg);
+  background-image: var(--pdfjs-multi-texture);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  position: relative;
+}
+
+:where(.renderer-stage) {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+:where(.renderer-target-container) {
+  overflow: auto;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+:where(.pdfViewer) {
+  &.hidden {
+    visibility: hidden;
+  }
+}
