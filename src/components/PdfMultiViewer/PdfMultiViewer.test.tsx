@@ -33,6 +33,7 @@ describe('PdfMultiViewer', () => {
     render(
       <PdfMultiViewer
         pdfs={['/first.pdf', { title: 'Report', source: '/second.pdf' }]}
+        lazyLoad={false}
       />,
     );
 
@@ -44,6 +45,53 @@ describe('PdfMultiViewer', () => {
     });
 
     expect(screen.getByTestId('pdf-renderer')).toBeInTheDocument();
+  });
+
+  it('lazy loads documents when selected', async () => {
+    const pdfDoc = { numPages: 2 } as unknown as PDFDocumentProxy;
+
+    getDocumentMock.mockReturnValue({
+      promise: Promise.resolve(pdfDoc),
+    });
+
+    render(<PdfMultiViewer pdfs={['/first.pdf', '/second.pdf']} />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Pages: 2')).toBeInTheDocument();
+    });
+
+    expect(screen.queryAllByText('Pages: 2')).toHaveLength(1);
+
+    fireEvent.click(screen.getByText('/second.pdf'));
+
+    await waitFor(() => {
+      expect(screen.queryAllByText('Pages: 2')).toHaveLength(2);
+    });
+  });
+
+  it('preloads the initialLoadIndex document', async () => {
+    const pdfDoc = { numPages: 4 } as unknown as PDFDocumentProxy;
+
+    getDocumentMock.mockReturnValue({
+      promise: Promise.resolve(pdfDoc),
+    });
+
+    render(
+      <PdfMultiViewer
+        pdfs={['/first.pdf', '/second.pdf']}
+        startIndex="1"
+        initialLoadIndex="0"
+      />,
+    );
+
+    await waitFor(() => {
+      expect(getDocumentMock).toHaveBeenCalledWith(
+        expect.objectContaining({ url: '/first.pdf' }),
+      );
+      expect(getDocumentMock).toHaveBeenCalledWith(
+        expect.objectContaining({ url: '/second.pdf' }),
+      );
+    });
   });
 
   it('toggles the list visibility', async () => {

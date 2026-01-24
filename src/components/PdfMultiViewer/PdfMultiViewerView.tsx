@@ -57,12 +57,13 @@ const PdfMultiViewerView = ({
     >
       {files.map((file, index) => {
         const handleSelect = onSelectPdf(String(index), file);
+        const isLoading = Boolean(file.isLoading && !file.pdfProxy);
 
         return (
           <li
             className={`pdf-viewer-list-item${file.pdfProxy ? ' loaded' : ''}${
-              activeIndex === String(index) ? ' active' : ''
-            }`}
+              isLoading ? ' loading' : ''
+            }${activeIndex === String(index) ? ' active' : ''}`}
             key={file.source}
           >
             <button
@@ -76,13 +77,18 @@ const PdfMultiViewerView = ({
                   {i18nData?.pages ?? 'Pages'}: {file.pdfProxy.numPages}
                 </div>
               )}
+              {isLoading && !file.pdfProxy && (
+                <div className="pdf-viewer-list-item-meta">
+                  {i18nData?.loading ?? 'Loading...'}
+                </div>
+              )}
             </button>
           </li>
         );
       })}
     </ul>
     <div className="pdf-viewer-multi-renderer">
-      {pdfToShow?.pdfProxy && (
+      {pdfToShow?.pdfProxy ? (
         <PdfRenderer
           activeIndex={activeIndex}
           autoZoom={autoZoom}
@@ -95,7 +101,14 @@ const PdfMultiViewerView = ({
           scrollTop={pdfToShow.scrollTop}
           scrollLeft={pdfToShow.scrollLeft}
         />
-      )}
+      ) : pdfToShow ? (
+        <output className="pdf-viewer-loading" aria-live="polite">
+          <span className="pdf-viewer-loading-spinner" aria-hidden="true" />
+          <span className="pdf-viewer-loading-text">
+            {i18nData?.loading ?? 'Loading...'}
+          </span>
+        </output>
+      ) : null}
     </div>
   </div>
 );

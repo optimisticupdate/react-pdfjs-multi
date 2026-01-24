@@ -9,6 +9,8 @@ import {
 type DefaultProps = {
   autoZoom?: boolean;
   controls?: boolean;
+  lazyLoad?: boolean;
+  initialLoadIndex?: string | number;
   startIndex?: string;
   i18nData?: I18nData;
   workerSrc?: string;
@@ -22,8 +24,10 @@ const PdfMultiViewer = ({
   pdfs,
   autoZoom = true,
   controls = true,
+  lazyLoad = true,
+  initialLoadIndex,
   startIndex = '0',
-  i18nData = { pages: 'Pages' },
+  i18nData = { loading: 'Loading...', pages: 'Pages' },
   workerSrc,
 }: Props) => {
   const {
@@ -40,6 +44,8 @@ const PdfMultiViewer = ({
     i18nData,
     pdfs,
     startIndex,
+    lazyLoad,
+    initialLoadIndex,
     workerSrc,
   });
 

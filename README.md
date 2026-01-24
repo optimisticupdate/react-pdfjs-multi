@@ -141,17 +141,20 @@ Available variables (non-exhaustive):
 
 ### PdfMultiViewer
 
-The MultiViewer allows you to pass an array of source strings or an object definition and it then loads all PDF's async and shows the renderer as soon as the first PDF is loaded.
+The MultiViewer allows you to pass an array of source strings or an object definition and it lazy-loads PDFs by default, showing the renderer as soon as the active PDF is loaded.
 
 Props:
 
-| Name       | Required | Default | Type       | Description                                                    |
-| ---------- | -------- | ------- | ---------- | -------------------------------------------------------------- |
-| pdfs       | true     |         | {array}    | An array of strings or objects                                 |
-| autoZoom   |          | true    | {boolean}  | enables/disables autoZoom on component mount and window resize |
-| controls   |          | true    | {boolean}  | enables/disables controls to e.g. change renderer zoom         |
-| i18nData   |          | {}\*    | {I18nData} | An object of translated strings, default language is en        |
-| startIndex |          | 0       | {number}   | first pdf to load using array index                            |
+| Name            | Required | Default | Type            | Description                                                    |
+| --------------- | -------- | ------- | --------------- | -------------------------------------------------------------- |
+| pdfs            | true     |         | {array}         | An array of strings or objects                                 |
+| autoZoom        |          | true    | {boolean}       | enables/disables autoZoom on component mount and window resize |
+| controls        |          | true    | {boolean}       | enables/disables controls to e.g. change renderer zoom         |
+| i18nData        |          | {}\*    | {I18nData}      | An object of translated strings, default language is en        |
+| startIndex      |          | 0       | {number}        | first pdf to display using array index                         |
+| lazyLoad        |          | true    | {boolean}       | load only the active PDF until a list item is selected         |
+| initialLoadIndex|          | startIndex | {number|string} | which PDF to prefetch on mount when lazyLoad is enabled     |
+| workerSrc       |          |         | {string}        | pdf.js worker URL                                              |
 
 ### i18n
 
@@ -162,6 +165,7 @@ To be able to use different i18n libraries eg. i18next or react-intl you can pas
 ```javascript
 {
   // Viewer
+  loading: 'Loading...',
   pages: 'Pages',
   // Renderer
   zoom: 'Automatic zoom',

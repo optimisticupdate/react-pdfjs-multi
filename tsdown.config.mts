@@ -73,7 +73,7 @@ const pdfWorkerPlugin = () => {
 export default defineConfig({
   entry: ['src/index.ts'],
   format: ['esm', 'cjs'],
-  dts: true,
+  dts: false,
   sourcemap: true,
   clean: true,
   platform: 'browser',

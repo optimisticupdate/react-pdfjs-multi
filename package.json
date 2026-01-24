@@ -16,7 +16,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "pnpm tsc && tsdown",
+    "build": "tsdown && tsc --emitDeclarationOnly -p tsconfig.build.json",
     "build:example": "pnpm --filter react-pdfjs-multi-example build",
     "dev:example": "pnpm --filter react-pdfjs-multi-example dev",
     "format": "biome format --write .",
@@ -63,7 +63,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sass": "^1.97.3",
-    "tsdown": "^0.11.13",
+    "tsdown": "^0.20.1",
     "typescript": "^5.9.3",
     "vitest": "^2.1.5"
   },
