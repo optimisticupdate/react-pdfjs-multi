@@ -1,10 +1,7 @@
 import { PdfMultiViewer } from 'react-pdfjs-multi';
 import workerSrc from 'react-pdfjs-multi/dist/pdf.worker.min.mjs?url';
 
-const pdfs = [
-  '/pdfs/sample-a.pdf',
-  '/pdfs/sample-b.pdf',
-];
+const pdfs = ['/pdfs/sample-a.pdf', '/pdfs/sample-b.pdf'];
 
 const App = () => (
   <div className="app">

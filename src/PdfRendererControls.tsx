@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import ZoomSelectBox from './ZoomSelectBox';
-import './PdfRendererControls.scss';
+import './PdfRendererControls.css';
 import { I18nContext } from './I18nContext';
 
 type Props = {

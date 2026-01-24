@@ -1,14 +1,14 @@
 import 'custom-event-polyfill';
 
-(function() {
-  const throttle = function(type: string, name: string) {
+(() => {
+  const throttle = (type: string, name: string) => {
     let running = false;
-    const func = function() {
+    const func = () => {
       if (running) {
         return;
       }
       running = true;
-      requestAnimationFrame(function() {
+      requestAnimationFrame(() => {
         window.dispatchEvent(new CustomEvent(name));
         running = false;
       });

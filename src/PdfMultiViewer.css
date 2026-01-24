@@ -12,7 +12,8 @@
   --pdfjs-multi-option-bar-padding: 4px 2px 4px 10px;
   --pdfjs-multi-min-height: 360px;
   --pdfjs-multi-renderer-min-height: calc(
-    var(--pdfjs-multi-min-height) - var(--pdfjs-multi-option-bar-height)
+    var(--pdfjs-multi-min-height) -
+    var(--pdfjs-multi-option-bar-height)
   );
   --pdfjs-multi-toolbar-button-color: hsla(0, 0%, 100%, 0.8);
   --pdfjs-multi-toolbar-button-size: 32px;
@@ -38,6 +39,7 @@
     border: 1px solid transparent;
     border-radius: 2px;
     color: var(--pdfjs-multi-toolbar-button-color);
+    font: inherit;
     font-size: 12px;
     line-height: 14px;
     user-select: none;
@@ -48,7 +50,6 @@
     background: none;
     width: var(--pdfjs-multi-toolbar-button-size);
     height: var(--pdfjs-multi-toolbar-button-height);
-    font: inherit;
 
     &:first-child {
       margin: 0;
@@ -71,8 +72,10 @@
     &:focus {
       outline: 0;
       background-color: hsla(0, 0%, 0%, 0.2);
-      box-shadow: 0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
-        0 0 1px hsla(0, 0%, 100%, 0.15) inset, 0 0 1px hsla(0, 0%, 0%, 0.05);
+      box-shadow:
+        0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
+        0 0 1px hsla(0, 0%, 100%, 0.15) inset,
+        0 0 1px hsla(0, 0%, 0%, 0.05);
       z-index: 199;
       background-image: linear-gradient(
         hsla(0, 0%, 100%, 0.05),
@@ -92,8 +95,10 @@
       );
       border-color: hsla(0, 0%, 0%, 0.4) hsla(0, 0%, 0%, 0.45)
         hsla(0, 0%, 0%, 0.5);
-      box-shadow: 0 1px 1px hsla(0, 0%, 0%, 0.1) inset,
-        0 0 1px hsla(0, 0%, 0%, 0.2) inset, 0 1px 0 hsla(0, 0%, 100%, 0.05);
+      box-shadow:
+        0 1px 1px hsla(0, 0%, 0%, 0.1) inset,
+        0 0 1px hsla(0, 0%, 0%, 0.2) inset,
+        0 1px 0 hsla(0, 0%, 100%, 0.05);
     }
 
     .toggle-list-label {
@@ -102,12 +107,14 @@
       height: 12px;
 
       &:before {
-        content: '';
+        content: "";
         display: block;
         width: 14px;
         height: 2px;
         background-color: currentColor;
-        box-shadow: 0 4px 0 currentColor, 0 8px 0 currentColor;
+        box-shadow:
+          0 4px 0 currentColor,
+          0 8px 0 currentColor;
       }
     }
   }
@@ -155,6 +162,18 @@
     user-select: none;
     background-color: var(--pdfjs-multi-surface);
     opacity: 0.4;
+
+    .pdf-viewer-list-item-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: inherit;
+    }
 
     &.loaded {
       opacity: 1;

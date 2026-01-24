@@ -1,17 +1,19 @@
 :where(.dropdown-toolbar-container) {
   --pdfjs-multi-select-border: hsla(0, 0%, 0%, 0.35);
-  --pdfjs-multi-select-border-sides: hsla(0, 0%, 0%, 0.32)
-    hsla(0, 0%, 0%, 0.38) hsla(0, 0%, 0%, 0.42);
+  --pdfjs-multi-select-border-sides: hsla(0, 0%, 0%, 0.32) hsla(0, 0%, 0%, 0.38)
+    hsla(0, 0%, 0%, 0.42);
   --pdfjs-multi-select-text: hsla(0, 0%, 100%, 0.8);
   --pdfjs-multi-select-bg: rgba(0, 0, 0, 0);
   --pdfjs-multi-select-option-bg: hsl(0, 0%, 24%);
-  --pdfjs-multi-select-shadow: 0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
+  --pdfjs-multi-select-shadow:
+    0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
     0 0 1px hsla(0, 0%, 100%, 0.15) inset, 0 1px 0 hsla(0, 0%, 100%, 0.05);
   --pdfjs-multi-select-icon: none;
 
   display: inline-flex;
   border-radius: 2px;
   color: var(--pdfjs-multi-select-text);
+  font: inherit;
   font-size: 12px;
   line-height: 14px;
   user-select: none;
@@ -22,7 +24,6 @@
   border: 1px solid var(--pdfjs-multi-select-border);
   border-color: var(--pdfjs-multi-select-border-sides);
   box-shadow: var(--pdfjs-multi-select-shadow);
-  font: inherit;
 
   .dropdown-toolbar {
     padding: 1px 0;
@@ -33,6 +34,7 @@
     overflow: hidden;
   }
 
+  /* biome-ignore lint/correctness/noUnknownMediaFeatureName: legacy WebKit media query */
   @media screen and (-webkit-min-device-pixel-ratio: 0) {
     .dropdown-toolbar {
       padding: 1px 0 1px 0;
@@ -40,7 +42,7 @@
     }
   }
 
-  // Safari 11+
+  /* Safari 11+ */
   @media not all and (min-resolution: 0.001dpcm) {
     @supports (-webkit-appearance: none) and (stroke-color: transparent) {
       & {
@@ -59,13 +61,13 @@
   select {
     outline: 0;
     min-width: 200px;
+    font: inherit;
     font-size: 12px;
     color: hsl(0, 0%, 95%);
     margin: 0;
     padding: 3px 2px 2px;
     border: none;
     background: var(--pdfjs-multi-select-bg);
-    font: inherit;
 
     option {
       background: var(--pdfjs-multi-select-option-bg);

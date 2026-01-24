@@ -1,9 +1,10 @@
-import React, { PureComponent, RefObject } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
+import type { DownloadManager, PDFViewer } from 'pdfjs-dist/web/pdf_viewer.mjs';
+import React, { PureComponent, type RefObject } from 'react';
 import PdfRendererControls from './PdfRendererControls';
 import 'pdfjs-dist/web/pdf_viewer.css';
-import './PdfRenderer.scss';
-import { I18nDataRenderer, defaultI18n, I18nContext } from './I18nContext';
+import './PdfRenderer.css';
+import { defaultI18n, I18nContext, type I18nDataRenderer } from './I18nContext';
 import { getPDFFileNameFromURL } from './lib/filenameHelper';
 
 const roundToNearest = (numToRound: number, numToRoundTo: number) =>
@@ -26,7 +27,7 @@ export type RendererDocumentPosition = {
 
 type PdfChangeHook = (
   documentIndex: string,
-  position: RendererDocumentPosition
+  position: RendererDocumentPosition,
 ) => void;
 
 type Props = {
@@ -45,11 +46,19 @@ type DefaultProps = {
   scrollTop?: number;
   scrollLeft?: number;
 };
-export default class PdfRenderer extends PureComponent<Props, {}> {
+type PdfDocumentProxyWithTransport = PDFDocumentProxy & {
+  _transport?: {
+    _params?: {
+      url?: string;
+    };
+  };
+};
+
+export default class PdfRenderer extends PureComponent<Props, State> {
   state: State = initialState;
   container: RefObject<HTMLDivElement>;
-  pdfViewer: any;
-  downloadManager: any;
+  pdfViewer: PDFViewer | null;
+  downloadManager: DownloadManager | null;
   viewerModuleLoaded: boolean = false;
 
   static defaultProps: DefaultProps = {
@@ -77,8 +86,11 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
     const { PdfjsLib } = await import('./pdfjsLib');
     globalThis.pdfjsLib = PdfjsLib;
     const viewerModule =
-      (globalThis as { __pdfjsViewer?: typeof import('pdfjs-dist/web/pdf_viewer.mjs') })
-        .__pdfjsViewer ?? (await import('pdfjs-dist/web/pdf_viewer.mjs'));
+      (
+        globalThis as {
+          __pdfjsViewer?: typeof import('pdfjs-dist/web/pdf_viewer.mjs');
+        }
+      ).__pdfjsViewer ?? (await import('pdfjs-dist/web/pdf_viewer.mjs'));
     const { PDFViewer, DownloadManager, EventBus } = viewerModule;
 
     this.downloadManager = new DownloadManager();
@@ -112,9 +124,8 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
         pdfChangeHook(String(prevProps.activeIndex), {
           zoom: this.state.scale,
           rotation: this.pdfViewer.pagesRotation,
-          scrollTop: this.container.current && this.container.current.scrollTop,
-          scrollLeft:
-            this.container.current && this.container.current.scrollLeft,
+          scrollTop: this.container.current?.scrollTop ?? null,
+          scrollLeft: this.container.current?.scrollLeft ?? null,
         });
       }
 
@@ -133,10 +144,9 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
     const firstPageWith = this.pdfViewer._pages[0].viewport.width;
     const currentScale = this.pdfViewer._pages[0].scale;
     const originalWidth = firstPageWith / currentScale;
-    let containerWidth =
-      this.container.current && this.container.current.offsetWidth < 1020
-        ? this.container.current.offsetWidth - 56
-        : 1019;
+    const offsetWidth = this.container.current?.offsetWidth;
+    const containerWidth =
+      offsetWidth && offsetWidth < 1020 ? offsetWidth - 56 : 1019;
     let nextScale = -1;
 
     if (this.container.current) {
@@ -196,7 +206,7 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
   zoomIn = () => {
     let { scale } = this.state;
     scale = roundToNearest(scale, 10);
-    let newScale;
+    let newScale = scale;
 
     if (scale >= 110 && scale < 990) {
       newScale = scale + 20;
@@ -214,7 +224,7 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
   zoomOut = () => {
     let { scale } = this.state;
     scale = scale === 125 ? scale : roundToNearest(scale, 10);
-    let newScale;
+    let newScale = scale;
 
     if (scale > 110 && scale !== 125) {
       newScale = scale - 20;
@@ -240,8 +250,14 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
   };
 
   download = async () => {
-    const pdfDoc = this.props.pdfDoc as any;
-    const { url } = pdfDoc._transport._params;
+    if (!this.downloadManager) return;
+
+    const pdfDoc = this.props.pdfDoc as PdfDocumentProxyWithTransport;
+    const url = pdfDoc._transport?._params?.url;
+
+    if (!url) {
+      return;
+    }
 
     const filename = getPDFFileNameFromURL(url);
 
@@ -255,7 +271,7 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
         type: 'application/pdf',
       });
       this.downloadManager.download(blob, url, filename);
-    } catch (e) {
+    } catch (_e) {
       downloadByUrl();
     }
   };
@@ -267,7 +283,7 @@ export default class PdfRenderer extends PureComponent<Props, {}> {
     return (
       <div className="pdfjs-multi renderer-container">
         {controls && (
-          <I18nContext.Provider value={{ ...defaultI18n, ...i18nData! }}>
+          <I18nContext.Provider value={{ ...defaultI18n, ...(i18nData ?? {}) }}>
             <PdfRendererControls
               autoZoom={autoZoom}
               downloadBtn={downloadBtn}

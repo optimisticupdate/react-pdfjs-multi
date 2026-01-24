@@ -1,8 +1,8 @@
-import React, { PureComponent, RefObject } from 'react';
-import PdfRenderer, { RendererDocumentPosition } from './PdfRenderer';
-import './PdfMultiViewer.scss';
-import { I18nDataRenderer } from './I18nContext';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
+import React, { PureComponent, type RefObject } from 'react';
+import type { I18nDataRenderer } from './I18nContext';
+import './PdfMultiViewer.css';
+import PdfRenderer, { type RendererDocumentPosition } from './PdfRenderer';
 import { PdfjsLib } from './pdfjsLib';
 
 const initialState = {
@@ -53,7 +53,7 @@ type DefaultProps = {
   workerSrc?: string;
 };
 
-export default class PdfMultiViewer extends PureComponent<Props, {}> {
+export default class PdfMultiViewer extends PureComponent<Props, State> {
   state: State = initialState;
   viewerContainer: RefObject<HTMLDivElement>;
 
@@ -77,16 +77,14 @@ export default class PdfMultiViewer extends PureComponent<Props, {}> {
 
     this.state.activeIndex = String(props.startIndex);
 
-    this.state.files = this.props.pdfs.map(
-      (pdf): PdfFile => {
-        return typeof pdf === 'object'
-          ? { ...pdf, pdfProxy: null }
-          : {
-              source: pdf,
-              pdfProxy: null,
-            };
-      }
-    );
+    this.state.files = this.props.pdfs.map((pdf): PdfFile => {
+      return typeof pdf === 'object'
+        ? { ...pdf, pdfProxy: null }
+        : {
+            source: pdf,
+            pdfProxy: null,
+          };
+    });
   }
 
   loadPdfDocuments() {
@@ -120,22 +118,31 @@ export default class PdfMultiViewer extends PureComponent<Props, {}> {
     const { activeIndex } = this.state;
     const { i18nData } = this.props;
 
-    return this.state.files.map((file, index) => (
-      <li
-        className={`pdf-viewer-list-item${file.pdfProxy ? ' loaded' : ''}${
-          activeIndex === String(index) ? ' active' : ''
-        }`}
-        key={file.source}
-        onClick={this.changePdf(String(index), file)}
-      >
-        {file.title || file.source}
-        {file.pdfProxy && (
-          <div className="pdf-viewer-list-item-meta">
-            {i18nData!.pages}: {file.pdfProxy.numPages}
-          </div>
-        )}
-      </li>
-    ));
+    return this.state.files.map((file, index) => {
+      const handleSelect = this.changePdf(String(index), file);
+
+      return (
+        <li
+          className={`pdf-viewer-list-item${file.pdfProxy ? ' loaded' : ''}${
+            activeIndex === String(index) ? ' active' : ''
+          }`}
+          key={file.source}
+        >
+          <button
+            className="pdf-viewer-list-item-button"
+            onClick={handleSelect}
+            type="button"
+          >
+            {file.title || file.source}
+            {file.pdfProxy && (
+              <div className="pdf-viewer-list-item-meta">
+                {i18nData?.pages ?? 'Pages'}: {file.pdfProxy.numPages}
+              </div>
+            )}
+          </button>
+        </li>
+      );
+    });
   }
 
   toggleList = () =>
@@ -143,9 +150,7 @@ export default class PdfMultiViewer extends PureComponent<Props, {}> {
 
   setOverlayMode = (currentContainerWidth?: number) => {
     const containerWidth =
-      currentContainerWidth ||
-      (this.viewerContainer.current &&
-        this.viewerContainer.current.offsetWidth);
+      currentContainerWidth || this.viewerContainer.current?.offsetWidth;
     const { overlayMode } = this.state;
 
     if (
@@ -161,9 +166,7 @@ export default class PdfMultiViewer extends PureComponent<Props, {}> {
   };
 
   getViewerContainerWidth = () =>
-    (this.viewerContainer.current &&
-      this.viewerContainer.current.offsetWidth) ||
-    undefined;
+    this.viewerContainer.current?.offsetWidth || undefined;
 
   onResizeEvent = () => this.setOverlayMode(this.getViewerContainerWidth());
 

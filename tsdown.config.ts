@@ -1,13 +1,11 @@
-import { defineConfig } from 'tsdown';
-import { transform as transformCss } from 'lightningcss';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import * as sass from 'sass';
+import { Features, transform as transformCss } from 'lightningcss';
+import { defineConfig } from 'tsdown';
 
 const cssBundlePlugin = () => {
   const cssChunks = new Map<string, string>();
-  const isStylesheet = (id: string) =>
-    id.endsWith('.scss') || id.endsWith('.css');
+  const isStylesheet = (id: string) => id.endsWith('.css');
 
   return {
     name: 'css-bundle',
@@ -18,16 +16,10 @@ const cssBundlePlugin = () => {
     async transform(code: string, id: string) {
       if (!isStylesheet(id)) return null;
 
-      const rawCss = id.endsWith('.scss')
-        ? sass.compileString(code, {
-            style: 'expanded',
-            loadPaths: [path.dirname(id)],
-          }).css
-        : code;
-
       const result = transformCss({
         filename: id,
-        code: Buffer.from(rawCss),
+        code: Buffer.from(code),
+        include: Features.Nesting,
         minify: true,
       });
 
@@ -65,7 +57,7 @@ const pdfWorkerPlugin = () => {
         'node_modules',
         'pdfjs-dist',
         'build',
-        'pdf.worker.min.mjs'
+        'pdf.worker.min.mjs',
       );
       const source = await readFile(workerPath);
 

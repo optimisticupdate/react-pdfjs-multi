@@ -1,7 +1,7 @@
 import { PureComponent } from 'react';
 import './lib/resizeAutoZoomEvent';
-import './ZoomSelectBox.scss';
-import { I18nDataRenderer, I18nContext } from './I18nContext';
+import './ZoomSelectBox.css';
+import { I18nContext, type I18nDataRenderer } from './I18nContext';
 
 type Props = {
   autoZoom?: boolean;
@@ -9,7 +9,7 @@ type Props = {
   setScale: (scale: number) => void;
 };
 
-class ZoomSelectBox extends PureComponent<Props, {}> {
+class ZoomSelectBox extends PureComponent<Props, Record<string, never>> {
   createSelectOptions = ({ originalSize, zoom }: I18nDataRenderer) => [
     {
       id: 'automated',
@@ -63,7 +63,7 @@ class ZoomSelectBox extends PureComponent<Props, {}> {
   showCalculatedScale = (i18nData: I18nDataRenderer) => {
     const { scale } = this.props;
     return this.createSelectOptions(i18nData).filter(
-      option => option.value === scale,
+      (option) => option.value === scale,
     ).length === 0 && scale % 10 === 0
       ? scale
       : 0;
@@ -74,12 +74,12 @@ class ZoomSelectBox extends PureComponent<Props, {}> {
 
     return (
       <I18nContext.Consumer>
-        {i18nData => (
+        {(i18nData) => (
           <div className="dropdown-toolbar-container">
             <span className="dropdown-toolbar">
               <select
                 value={scale}
-                onChange={e => {
+                onChange={(e) => {
                   setScale(parseInt(e.target.value, 10));
                 }}
               >
