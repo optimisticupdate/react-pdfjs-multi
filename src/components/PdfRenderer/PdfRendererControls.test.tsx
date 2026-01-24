@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
-import PdfRendererControls from './PdfRendererControls';
+import PdfRendererControls from '@/components/PdfRenderer/PdfRendererControls';
 
 describe('PdfRendererControls', () => {
   it('invokes callbacks when buttons are clicked', () => {

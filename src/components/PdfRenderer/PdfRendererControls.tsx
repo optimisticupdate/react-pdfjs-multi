@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
-import ZoomSelectBox from './ZoomSelectBox';
-import './PdfRendererControls.css';
-import { I18nContext } from './I18nContext';
+import ZoomSelectBox from '@/components/PdfRenderer/ZoomSelectBox';
+import '@/components/PdfRenderer/PdfRendererControls.css';
+import { I18nContext } from '@/contexts';
 
 type Props = {
   autoZoom?: boolean;

@@ -16,7 +16,10 @@ class FakePDFViewer {
   document: unknown;
   setDocument: ReturnType<typeof vi.fn>;
 
-  constructor({ container, eventBus }: { container: HTMLElement; eventBus: unknown }) {
+  constructor({
+    container,
+    eventBus,
+  }: { container: HTMLElement; eventBus: unknown }) {
     this.container = container;
     this.eventBus = eventBus;
     this.setDocument = vi.fn((doc: unknown) => {

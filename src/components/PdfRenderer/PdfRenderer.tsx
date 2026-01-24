@@ -1,0 +1,103 @@
+import type { PDFDocumentProxy } from 'pdfjs-dist';
+import type { PDFViewer } from 'pdfjs-dist/web/pdf_viewer.mjs';
+import { forwardRef, useImperativeHandle } from 'react';
+import 'pdfjs-dist/web/pdf_viewer.css';
+import '@/components/PdfRenderer/PdfRenderer.css';
+import PdfRendererView from '@/components/PdfRenderer/PdfRendererView';
+import {
+  type PdfChangeHook,
+  usePdfRenderer,
+} from '@/components/PdfRenderer/usePdfRenderer';
+import { defaultI18n, type I18nDataRenderer } from '@/contexts';
+
+export type { RendererDocumentPosition } from '@/components/PdfRenderer/usePdfRenderer';
+
+type DefaultProps = {
+  activeIndex?: string;
+  autoZoom?: boolean;
+  controls?: boolean;
+  downloadBtn: boolean;
+  i18nData?: I18nDataRenderer;
+  pdfChangeHook?: PdfChangeHook | null;
+  zoom?: number;
+  rotation?: number;
+  scrollTop?: number | null;
+  scrollLeft?: number | null;
+};
+
+type Props = {
+  pdfDoc: PDFDocumentProxy;
+} & Partial<DefaultProps>;
+
+export type PdfRendererHandle = {
+  pdfViewer: PDFViewer | null;
+};
+
+const PdfRenderer = forwardRef<PdfRendererHandle, Props>(
+  (
+    {
+      pdfDoc,
+      activeIndex = '0',
+      autoZoom = true,
+      controls = true,
+      downloadBtn = true,
+      i18nData = defaultI18n,
+      pdfChangeHook = null,
+      zoom,
+      rotation = 0,
+      scrollTop = 0,
+      scrollLeft = 0,
+    },
+    ref,
+  ) => {
+    const {
+      containerRef,
+      download,
+      isLoading,
+      pdfViewerRef,
+      rotateLeft,
+      rotateRight,
+      scale,
+      setScale,
+      zoomIn,
+      zoomOut,
+    } = usePdfRenderer({
+      activeIndex,
+      autoZoom,
+      pdfChangeHook,
+      pdfDoc,
+      rotation,
+      scrollLeft,
+      scrollTop,
+      zoom,
+    });
+
+    useImperativeHandle(ref, () => ({
+      get pdfViewer() {
+        return pdfViewerRef.current;
+      },
+    }));
+
+    return (
+      <PdfRendererView
+        autoZoom={autoZoom}
+        containerRef={containerRef}
+        controls={controls}
+        downloadBtn={downloadBtn}
+        i18nData={i18nData}
+        isLoading={isLoading}
+        scale={scale}
+        setScale={setScale}
+        onDownload={download}
+        onRotateLeft={rotateLeft}
+        onRotateRight={rotateRight}
+        onZoomIn={zoomIn}
+        onZoomOut={zoomOut}
+      />
+    );
+  },
+);
+
+PdfRenderer.displayName = 'PdfRenderer';
+
+export default PdfRenderer;

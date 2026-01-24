@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
-import ZoomSelectBox from './ZoomSelectBox';
+import ZoomSelectBox from '@/components/PdfRenderer/ZoomSelectBox';
 
 describe('ZoomSelectBox', () => {
   it('calls setScale when the selection changes', () => {

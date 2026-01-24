@@ -2,9 +2,11 @@ import { render, waitFor } from '@testing-library/react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { createRef } from 'react';
 import { vi } from 'vitest';
-import PdfRenderer from './PdfRenderer';
+import PdfRenderer, {
+  type PdfRendererHandle,
+} from '@/components/PdfRenderer/PdfRenderer';
 
-vi.mock('./pdfjsLib', () => ({
+vi.mock('@/lib/pdfjsLib', () => ({
   PdfjsLib: {},
 }));
 
@@ -13,7 +15,7 @@ describe('PdfRenderer', () => {
     const pdfDoc = {
       getData: vi.fn().mockResolvedValue(new Uint8Array([1, 2, 3])),
     } as unknown as PDFDocumentProxy;
-    const ref = createRef<PdfRenderer>();
+    const ref = createRef<PdfRendererHandle>();
 
     const { container } = render(
       <PdfRenderer ref={ref} pdfDoc={pdfDoc} controls={false} />,
@@ -25,8 +27,9 @@ describe('PdfRenderer', () => {
       expect(ref.current?.pdfViewer).not.toBeNull();
     });
 
-    expect((ref.current?.pdfViewer as any).setDocument).toHaveBeenCalledWith(
-      pdfDoc,
-    );
+    const pdfViewer = ref.current?.pdfViewer as
+      | { setDocument: ReturnType<typeof vi.fn> }
+      | undefined;
+    expect(pdfViewer?.setDocument).toHaveBeenCalledWith(pdfDoc);
   });
 });

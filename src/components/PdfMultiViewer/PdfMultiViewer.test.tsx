@@ -1,18 +1,18 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { vi } from 'vitest';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import PdfMultiViewer from './PdfMultiViewer';
+import { vi } from 'vitest';
+import PdfMultiViewer from '@/components/PdfMultiViewer/PdfMultiViewer';
 
 const getDocumentMock = vi.hoisted(() => vi.fn());
 
-vi.mock('./pdfjsLib', () => ({
+vi.mock('@/lib/pdfjsLib', () => ({
   PdfjsLib: {
     getDocument: getDocumentMock,
     GlobalWorkerOptions: { workerSrc: '' },
   },
 }));
 
-vi.mock('./PdfRenderer', () => ({
+vi.mock('@/components/PdfRenderer/PdfRenderer', () => ({
   default: ({ activeIndex }: { activeIndex: string }) => (
     <div data-testid="pdf-renderer" data-active={activeIndex} />
   ),
@@ -56,6 +56,10 @@ describe('PdfMultiViewer', () => {
     const list = container.querySelector('.pdf-viewer-list');
     expect(list).toBeInTheDocument();
     expect(list).not.toHaveClass('hidden');
+
+    await waitFor(() => {
+      expect(screen.getByText('Pages: 1')).toBeInTheDocument();
+    });
 
     fireEvent.click(screen.getByLabelText('Toggle list'));
 

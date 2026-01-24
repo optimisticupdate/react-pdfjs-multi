@@ -1,7 +1,12 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["react", "react-dom", "vitest/globals", "@testing-library/jest-dom"]
+    "types": [
+      "react",
+      "react-dom",
+      "vitest/globals",
+      "@testing-library/jest-dom"
+    ]
   },
   "include": ["src/**/*.test.ts", "src/**/*.test.tsx", "**/__tests__/**"],
   "exclude": ["node_modules", "dist", "compiled"]

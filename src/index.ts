@@ -1,9 +1,11 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import type { I18nData } from './PdfMultiViewer';
-import PdfMultiViewer from './PdfMultiViewer';
-import type { RendererDocumentPosition } from './PdfRenderer';
-import PdfRenderer from './PdfRenderer';
-import { PdfjsLib } from './pdfjsLib';
+import {
+  type I18nData,
+  PdfMultiViewer,
+  PdfRenderer,
+  type RendererDocumentPosition,
+} from '@/components';
+import { PdfjsLib } from '@/lib';
 
 export { PdfMultiViewer, PdfRenderer, PdfjsLib };
 export type { I18nData, PDFDocumentProxy, RendererDocumentPosition };

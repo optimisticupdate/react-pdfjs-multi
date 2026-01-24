@@ -79,5 +79,8 @@ export default defineConfig({
   platform: 'browser',
   target: 'es2022',
   external: ['react', 'react-dom'],
+  alias: {
+    '@': path.join(process.cwd(), 'src'),
+  },
   plugins: [cssBundlePlugin(), pdfWorkerPlugin()],
 });
