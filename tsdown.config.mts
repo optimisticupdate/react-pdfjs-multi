@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Features, transform as transformCss } from 'lightningcss';
 import { defineConfig } from 'tsdown';
@@ -70,6 +70,40 @@ const pdfWorkerPlugin = () => {
   };
 };
 
+const assetsPlugin = () => {
+  let emitted = false;
+
+  return {
+    name: 'assets-bundle',
+    async generateBundle() {
+      if (emitted) return;
+      emitted = true;
+
+      const assetsDir = path.join(process.cwd(), 'src', 'assets');
+
+      let entries: Awaited<ReturnType<typeof readdir>> = [];
+      try {
+        entries = await readdir(assetsDir, { withFileTypes: true });
+      } catch {
+        return;
+      }
+
+      await Promise.all(
+        entries
+          .filter((entry) => entry.isFile())
+          .map(async (entry) => {
+            const source = await readFile(path.join(assetsDir, entry.name));
+            this.emitFile({
+              type: 'asset',
+              fileName: `assets/${entry.name}`,
+              source,
+            });
+          }),
+      );
+    },
+  };
+};
+
 export default defineConfig({
   entry: ['src/index.ts'],
   format: ['esm', 'cjs'],
@@ -82,5 +116,5 @@ export default defineConfig({
   alias: {
     '@': path.join(process.cwd(), 'src'),
   },
-  plugins: [cssBundlePlugin(), pdfWorkerPlugin()],
+  plugins: [cssBundlePlugin(), assetsPlugin(), pdfWorkerPlugin()],
 });

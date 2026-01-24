@@ -134,10 +134,37 @@ Available variables (non-exhaustive):
 | MultiViewer | `--pdfjs-multi-option-bar-height` | `33px` | Option bar height |
 | MultiViewer | `--pdfjs-multi-option-bar-padding` | `4px 2px 4px 10px` | Option bar padding |
 | MultiViewer | `--pdfjs-multi-min-height` | `360px` | Minimum viewer height |
-| Shared | `--pdfjs-multi-texture` | `none` | Background texture |
+| Shared | `--pdfjs-multi-texture` | `url("./assets/texture.png")` | Background texture |
 | Controls | `--pdfjs-multi-controls-bg` | `#474747` | Controls background |
 | Controls | `--pdfjs-multi-controls-text` | `hsla(0, 0%, 100%, 0.8)` | Controls text |
-| Select | `--pdfjs-multi-select-icon` | `none` | Select icon |
+| Controls | `--pdfjs-multi-control-icon-zoom-out` | `image-set(...)` | Zoom out icon |
+| Controls | `--pdfjs-multi-control-icon-zoom-in` | `image-set(...)` | Zoom in icon |
+| Controls | `--pdfjs-multi-control-icon-rotate-left` | `image-set(...)` | Rotate left icon |
+| Controls | `--pdfjs-multi-control-icon-rotate-right` | `image-set(...)` | Rotate right icon |
+| Controls | `--pdfjs-multi-control-icon-download` | `image-set(...)` | Download icon |
+| Controls | `--pdfjs-multi-control-icon-toggle-list` | `image-set(...)` | Toggle list icon |
+| Select | `--pdfjs-multi-select-icon` | `url("./assets/toolbarButton-menuArrows.png")` | Select icon |
+
+### Icons
+
+Use the `icons` prop to override the default PNGs. Values can be plain
+URLs (wrapped as `url(...)`) or full CSS values (e.g. `image-set(...)` or
+`url(...)`).
+
+```tsx
+import type { IconConfig } from 'react-pdfjs-multi';
+
+const icons: IconConfig = {
+  zoomIn: '/icons/zoom-in.svg',
+  zoomOut: '/icons/zoom-out.svg',
+  rotateLeft: '/icons/rotate-left.svg',
+  rotateRight: '/icons/rotate-right.svg',
+  download: '/icons/download.svg',
+  toggleList: '/icons/toggle-list.svg',
+  selectArrow: '/icons/select-arrow.svg',
+  texture: 'none',
+};
+```
 
 ### PdfMultiViewer
 
@@ -150,6 +177,7 @@ Props:
 | pdfs            | true     |         | {array}         | An array of strings or objects                                 |
 | autoZoom        |          | true    | {boolean}       | enables/disables autoZoom on component mount and window resize |
 | controls        |          | true    | {boolean}       | enables/disables controls to e.g. change renderer zoom         |
+| icons           |          |         | {IconConfig}    | Override default icons and texture                             |
 | i18nData        |          | {}\*    | {I18nData}      | An object of translated strings, default language is en        |
 | startIndex      |          | 0       | {number}        | first pdf to display using array index                         |
 | lazyLoad        |          | true    | {boolean}       | load only the active PDF until a list item is selected         |
@@ -190,6 +218,7 @@ Props:
 | autoZoom      |          | true    | {boolean}          | enables/disables autoZoom on component mount and window resize |
 | controls      |          | true    | {boolean}          | enables/disables controls to e.g. change renderer zoom         |
 | downloadBtn   |          | true    | {boolean}          | enables/disables download button                               |
+| icons         |          |         | {IconConfig}       | Override default icons and texture                             |
 | i18nData      |          | {}\*    | {I18nDataRenderer} | An object of translated strings, default language is en        |
 | zoom          |          | null    | {number}           | Initial Zoom                                                   |
 | rotation      |          | null    | {number}           | Initial Rotation                                               |

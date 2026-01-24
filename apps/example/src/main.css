@@ -48,22 +48,9 @@ body {
 .viewer-shell {
   flex: 1;
   min-height: 480px;
-  border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
 }
-
-/* .viewer-shell .pdfjs-multi {
-  --pdfjs-multi-bg: #f8fafc;
-  --pdfjs-multi-text: #0f172a;
-  --pdfjs-multi-surface: #ffffff;
-  --pdfjs-multi-surface-active: #e2e8f0;
-  --pdfjs-multi-muted-text: #475569;
-  --pdfjs-multi-texture: none;
-  --pdfjs-multi-controls-bg: #e2e8f0;
-  --pdfjs-multi-controls-text: #0f172a;
-  --pdfjs-multi-divider: #e2e8f0;
-} */
 
 @media (max-width: 900px) {
   .app {

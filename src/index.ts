@@ -6,6 +6,12 @@ import {
   type RendererDocumentPosition,
 } from '@/components';
 import { PdfjsLib } from '@/lib';
+import type { IconConfig } from '@/types/iconConfig';
 
 export { PdfMultiViewer, PdfRenderer, PdfjsLib };
-export type { I18nData, PDFDocumentProxy, RendererDocumentPosition };
+export type {
+  I18nData,
+  IconConfig,
+  PDFDocumentProxy,
+  RendererDocumentPosition,
+};

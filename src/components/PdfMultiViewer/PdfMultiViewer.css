@@ -1,5 +1,5 @@
 :where(.pdf-multi-viewer) {
-  --pdfjs-multi-texture: none;
+  --pdfjs-multi-texture: url("./assets/texture.png");
   --pdfjs-multi-bg: #404040;
   --pdfjs-multi-text: #fff;
   --pdfjs-multi-surface: #565656;
@@ -18,6 +18,11 @@
   --pdfjs-multi-toolbar-button-color: hsla(0, 0%, 100%, 0.8);
   --pdfjs-multi-toolbar-button-size: 32px;
   --pdfjs-multi-toolbar-button-height: 25px;
+  --pdfjs-multi-control-icon-size: 16px;
+  --pdfjs-multi-control-icon-toggle-list: image-set(
+    url("./assets/toolbarButton-sidebarToggle.png") 1x,
+    url("./assets/toolbarButton-sidebarToggle@2x.png") 2x
+  );
 
   background-color: var(--pdfjs-multi-bg);
   background-image: var(--pdfjs-multi-texture);
@@ -102,19 +107,19 @@
     }
 
     .toggle-list-label {
-      display: inline-block;
-      width: 16px;
-      height: 12px;
+      display: inline-flex;
+      width: var(--pdfjs-multi-control-icon-size);
+      height: var(--pdfjs-multi-control-icon-size);
 
       &:before {
         content: "";
         display: block;
-        width: 14px;
-        height: 2px;
-        background-color: currentColor;
-        box-shadow:
-          0 4px 0 currentColor,
-          0 8px 0 currentColor;
+        width: 100%;
+        height: 100%;
+        background-image: var(--pdfjs-multi-control-icon-toggle-list);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100% 100%;
       }
     }
   }

@@ -280,14 +280,26 @@ export const usePdfRenderer = ({
       _transport?: { _params?: { url?: string } };
     };
     const url = pdfDocWithTransport._transport?._params?.url;
+    let filename = getPDFFileNameFromURL(url ?? '');
 
-    if (!url) {
-      return;
+    if (typeof pdfDoc.getMetadata === 'function') {
+      try {
+        const metadata = await pdfDoc.getMetadata();
+        const contentDispositionFilename = (
+          metadata as { contentDispositionFilename?: string | null }
+        ).contentDispositionFilename;
+
+        if (
+          typeof contentDispositionFilename === 'string' &&
+          contentDispositionFilename.trim()
+        ) {
+          filename = contentDispositionFilename;
+        }
+      } catch (_error) {}
     }
 
-    const filename = getPDFFileNameFromURL(url);
-
     const downloadByUrl = () => {
+      if (!url) return;
       (
         downloadManagerRef.current as DownloadManager & {
           downloadUrl: (downloadUrl: string, downloadFilename: string) => void;
@@ -297,10 +309,7 @@ export const usePdfRenderer = ({
 
     try {
       const data = await pdfDoc.getData();
-      const blob = new Blob([data as unknown as BlobPart], {
-        type: 'application/pdf',
-      });
-      downloadManagerRef.current.download(blob, url, filename);
+      downloadManagerRef.current.download(data, url ?? '', filename);
     } catch (_e) {
       downloadByUrl();
     }

@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 import PdfRendererControls from '@/components/PdfRenderer/PdfRendererControls';
 import { defaultI18n, I18nContext, type I18nDataRenderer } from '@/contexts';
 
@@ -7,6 +7,7 @@ type Props = {
   containerRef: RefObject<HTMLDivElement>;
   controls: boolean;
   downloadBtn: boolean;
+  iconStyles?: CSSProperties;
   i18nData?: I18nDataRenderer;
   isLoading: boolean;
   scale: number;
@@ -23,6 +24,7 @@ const PdfRendererView = ({
   containerRef,
   controls,
   downloadBtn,
+  iconStyles,
   i18nData,
   isLoading,
   scale,
@@ -33,7 +35,7 @@ const PdfRendererView = ({
   onZoomIn,
   onZoomOut,
 }: Props) => (
-  <div className="pdfjs-multi renderer-container">
+  <div className="pdfjs-multi renderer-container" style={iconStyles}>
     {controls && (
       <I18nContext.Provider value={{ ...defaultI18n, ...(i18nData ?? {}) }}>
         <PdfRendererControls

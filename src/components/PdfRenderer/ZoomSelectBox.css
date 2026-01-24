@@ -8,9 +8,11 @@
   --pdfjs-multi-select-shadow:
     0 1px 0 hsla(0, 0%, 100%, 0.05) inset,
     0 0 1px hsla(0, 0%, 100%, 0.15) inset, 0 1px 0 hsla(0, 0%, 100%, 0.05);
-  --pdfjs-multi-select-icon: none;
+  --pdfjs-multi-select-icon: url("./assets/toolbarButton-menuArrows.png");
 
   display: inline-flex;
+  align-items: center;
+  height: 25px;
   border-radius: 2px;
   color: var(--pdfjs-multi-select-text);
   font: inherit;
@@ -26,7 +28,10 @@
   box-shadow: var(--pdfjs-multi-select-shadow);
 
   .dropdown-toolbar {
-    padding: 1px 0;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0;
     margin: 0;
     background: var(--pdfjs-multi-select-icon) no-repeat;
     background-position: 95%;
@@ -37,8 +42,8 @@
   /* biome-ignore lint/correctness/noUnknownMediaFeatureName: legacy WebKit media query */
   @media screen and (-webkit-min-device-pixel-ratio: 0) {
     .dropdown-toolbar {
-      padding: 1px 0 1px 0;
-      margin: 2px 0 0 0;
+      padding: 0;
+      margin: 0;
     }
   }
 
@@ -60,12 +65,14 @@
 
   select {
     outline: 0;
+    height: 100%;
     min-width: 200px;
     font: inherit;
     font-size: 12px;
     color: hsl(0, 0%, 95%);
     margin: 0;
-    padding: 3px 2px 2px;
+    padding: 0 2px;
+    line-height: 1;
     border: none;
     background: var(--pdfjs-multi-select-bg);
 

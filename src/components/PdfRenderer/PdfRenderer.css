@@ -1,5 +1,5 @@
 :where(.renderer-container) {
-  --pdfjs-multi-texture: none;
+  --pdfjs-multi-texture: url("./assets/texture.png");
   --pdfjs-multi-bg: #404040;
 
   height: 100%;

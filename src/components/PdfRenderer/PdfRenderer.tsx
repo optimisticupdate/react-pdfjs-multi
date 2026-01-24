@@ -9,6 +9,8 @@ import {
   usePdfRenderer,
 } from '@/components/PdfRenderer/usePdfRenderer';
 import { defaultI18n, type I18nDataRenderer } from '@/contexts';
+import { buildIconStyles } from '@/lib/iconStyles';
+import type { IconConfig } from '@/types/iconConfig';
 
 export type { RendererDocumentPosition } from '@/components/PdfRenderer/usePdfRenderer';
 
@@ -17,6 +19,7 @@ type DefaultProps = {
   autoZoom?: boolean;
   controls?: boolean;
   downloadBtn: boolean;
+  icons?: IconConfig;
   i18nData?: I18nDataRenderer;
   pdfChangeHook?: PdfChangeHook | null;
   zoom?: number;
@@ -41,6 +44,7 @@ const PdfRenderer = forwardRef<PdfRendererHandle, Props>(
       autoZoom = true,
       controls = true,
       downloadBtn = true,
+      icons,
       i18nData = defaultI18n,
       pdfChangeHook = null,
       zoom,
@@ -78,12 +82,15 @@ const PdfRenderer = forwardRef<PdfRendererHandle, Props>(
       },
     }));
 
+    const iconStyles = buildIconStyles(icons);
+
     return (
       <PdfRendererView
         autoZoom={autoZoom}
         containerRef={containerRef}
         controls={controls}
         downloadBtn={downloadBtn}
+        iconStyles={iconStyles}
         i18nData={i18nData}
         isLoading={isLoading}
         scale={scale}

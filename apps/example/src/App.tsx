@@ -8,7 +8,7 @@ const App = () => (
     <header className="app-header">
       <div>
         <h1>react-pdfjs-multi</h1>
-        <p>Example viewer with custom theming overrides.</p>
+        <p>Example Multi-Viewer (Vite App)</p>
       </div>
     </header>
     <section className="viewer-shell">

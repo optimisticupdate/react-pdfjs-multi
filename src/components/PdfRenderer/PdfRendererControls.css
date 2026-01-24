@@ -1,17 +1,33 @@
 :where(.renderer-controls) {
   --pdfjs-multi-controls-height: 32px;
-  --pdfjs-multi-texture: none;
+  --pdfjs-multi-texture: url("./assets/texture.png");
   --pdfjs-multi-controls-bg: #474747;
   --pdfjs-multi-controls-text: hsla(0, 0%, 100%, 0.8);
   --pdfjs-multi-controls-shadow:
     inset 0 1px 1px hsla(0, 0%, 0%, 0.15),
     inset 0 -1px 0 hsla(0, 0%, 100%, 0.05), 0 1px 0 hsla(0, 0%, 0%, 0.15),
     0 1px 1px hsla(0, 0%, 0%, 0.1);
-  --pdfjs-multi-control-icon-zoom-out: "-";
-  --pdfjs-multi-control-icon-zoom-in: "+";
-  --pdfjs-multi-control-icon-rotate-right: "R";
-  --pdfjs-multi-control-icon-rotate-left: "L";
-  --pdfjs-multi-control-icon-download: "DL";
+  --pdfjs-multi-control-icon-size: 16px;
+  --pdfjs-multi-control-icon-zoom-out: image-set(
+    url("./assets/toolbarButton-zoomOut.png") 1x,
+    url("./assets/toolbarButton-zoomOut@2x.png") 2x
+  );
+  --pdfjs-multi-control-icon-zoom-in: image-set(
+    url("./assets/toolbarButton-zoomIn.png") 1x,
+    url("./assets/toolbarButton-zoomIn@2x.png") 2x
+  );
+  --pdfjs-multi-control-icon-rotate-right: image-set(
+    url("./assets/secondaryToolbarButton-rotateCw.png") 1x,
+    url("./assets/secondaryToolbarButton-rotateCw@2x.png") 2x
+  );
+  --pdfjs-multi-control-icon-rotate-left: image-set(
+    url("./assets/secondaryToolbarButton-rotateCcw.png") 1x,
+    url("./assets/secondaryToolbarButton-rotateCcw@2x.png") 2x
+  );
+  --pdfjs-multi-control-icon-download: image-set(
+    url("./assets/toolbarButton-download.png") 1x,
+    url("./assets/toolbarButton-download@2x.png") 2x
+  );
 
   height: var(--pdfjs-multi-controls-height);
   box-shadow: var(--pdfjs-multi-controls-shadow);
@@ -21,9 +37,17 @@
     linear-gradient(hsla(0, 0%, 32%, 0.99), hsla(0, 0%, 27%, 0.95));
   display: flex;
   flex: 0 0 var(--pdfjs-multi-controls-height);
+  align-items: center;
   justify-content: space-around;
   z-index: 2;
   font: inherit;
+
+  > div {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 4px;
+  }
 
   .button-group {
     padding: 4px 2px 4px 0;
@@ -148,27 +172,34 @@
       .rotate-right-label:before,
       .rotate-left-label:before,
       .download-label:before {
+        content: "";
         display: block;
+        width: var(--pdfjs-multi-control-icon-size);
+        height: var(--pdfjs-multi-control-icon-size);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: var(--pdfjs-multi-control-icon-size)
+          var(--pdfjs-multi-control-icon-size);
       }
 
       .zoom-out-label:before {
-        content: var(--pdfjs-multi-control-icon-zoom-out);
+        background-image: var(--pdfjs-multi-control-icon-zoom-out);
       }
 
       .zoom-in-label:before {
-        content: var(--pdfjs-multi-control-icon-zoom-in);
+        background-image: var(--pdfjs-multi-control-icon-zoom-in);
       }
 
       .rotate-right-label:before {
-        content: var(--pdfjs-multi-control-icon-rotate-right);
+        background-image: var(--pdfjs-multi-control-icon-rotate-right);
       }
 
       .rotate-left-label:before {
-        content: var(--pdfjs-multi-control-icon-rotate-left);
+        background-image: var(--pdfjs-multi-control-icon-rotate-left);
       }
 
       .download-label:before {
-        content: var(--pdfjs-multi-control-icon-download);
+        background-image: var(--pdfjs-multi-control-icon-download);
       }
     }
   }

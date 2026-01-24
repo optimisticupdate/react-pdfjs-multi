@@ -1,5 +1,5 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import type { RefObject } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 import type {
   I18nData,
   PdfFile,
@@ -12,6 +12,7 @@ type Props = {
   autoZoom: boolean;
   controls: boolean;
   files: PdfFile[];
+  iconStyles?: CSSProperties;
   i18nData: I18nData;
   listVisible: boolean;
   overlayMode: boolean;
@@ -30,6 +31,7 @@ const PdfMultiViewerView = ({
   autoZoom,
   controls,
   files,
+  iconStyles,
   i18nData,
   listVisible,
   overlayMode,
@@ -39,7 +41,11 @@ const PdfMultiViewerView = ({
   onSelectPdf,
   onToggleList,
 }: Props) => (
-  <div className="pdfjs-multi pdf-multi-viewer" ref={viewerContainerRef}>
+  <div
+    className="pdfjs-multi pdf-multi-viewer"
+    ref={viewerContainerRef}
+    style={iconStyles}
+  >
     <div className="pdf-multi-viewer-option-bar">
       <button
         className={`viewer-controls-button${listVisible ? ' toggled' : ''}`}
