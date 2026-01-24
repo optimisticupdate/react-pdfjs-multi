@@ -1,6 +1,9 @@
 name: release
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
     inputs:
       tag:
@@ -14,15 +17,17 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - name: Checkout tag
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
-          ref: ${{ inputs.tag }}
+          ref: ${{ env.TAG }}
 
       - name: Verify tag exists
-        run: git rev-parse -q --verify "refs/tags/${{ inputs.tag }}"
+        run: git rev-parse -q --verify "refs/tags/${{ env.TAG }}"
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -49,12 +54,12 @@ jobs:
         run: BASE_PATH="/${{ github.event.repository.name }}/" pnpm build:example
 
       - name: Package dist
-        run: tar -czf "dist-${{ inputs.tag }}.tgz" dist
+        run: tar -czf "dist-${{ env.TAG }}.tgz" dist
 
       - name: Compute release metadata
         id: meta
         run: |
-          tag="${{ inputs.tag }}"
+          tag="${{ env.TAG }}"
           version="${tag#v}"
           prerelease=false
           npm_tag=latest
@@ -70,7 +75,7 @@ jobs:
         run: |
           pkg_version="$(node -p "require('./package.json').version")"
           if [[ "$pkg_version" != "${{ steps.meta.outputs.version }}" ]]; then
-            echo "Tag ${{ inputs.tag }} does not match package.json version $pkg_version" >&2
+            echo "Tag ${{ env.TAG }} does not match package.json version $pkg_version" >&2
             exit 1
           fi
 
@@ -102,7 +107,7 @@ jobs:
             const file = 'release-notes.md';
             fs.writeFileSync(file, body);
         env:
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ env.TAG }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 
       - name: Create GitHub Release
@@ -144,13 +149,13 @@ jobs:
               },
             });
         env:
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ env.TAG }}
           PRERELEASE: ${{ steps.meta.outputs.prerelease }}
 
       - name: Deploy GitHub Pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ env.TAG }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
