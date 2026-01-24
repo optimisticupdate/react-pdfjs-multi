@@ -3,6 +3,34 @@ import type { DownloadManager, PDFViewer } from 'pdfjs-dist/web/pdf_viewer.mjs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getPDFFileNameFromURL } from '@/lib';
 
+const SCALE = {
+  percent: 100,
+  min: 10,
+  max: 1000,
+  roundTo: 10,
+  auto: -1,
+  default: 100,
+};
+
+const AUTO_FIT = {
+  maxContainerWidth: 1020,
+  padding: 56,
+  fallbackWidth: 1019,
+};
+
+const ZOOM = {
+  largeStepMin: 110,
+  largeStepMax: 990,
+  specialSteps: new Set([75, 125]),
+  roundingExceptions: new Set([125]),
+  stepLarge: 20,
+  stepDefault: 10,
+  stepSmall: 5,
+};
+
+const ROTATION_STEP = 90;
+const SCROLL_DEFAULT = 0;
+
 const roundToNearest = (numToRound: number, numToRoundTo: number) =>
   Math.round(numToRound / numToRoundTo) * numToRoundTo;
 
@@ -44,7 +72,7 @@ export const usePdfRenderer = ({
   const downloadManagerRef = useRef<DownloadManager | null>(null);
   const initialAutoZoomRef = useRef(autoZoom);
   const latestPdfDocRef = useRef(pdfDoc);
-  const [scale, setScaleState] = useState(100);
+  const [scale, setScaleState] = useState(SCALE.default);
   const [isLoading, setIsLoading] = useState(true);
 
   const scaleRef = useRef(scale);
@@ -57,10 +85,12 @@ export const usePdfRenderer = ({
   }, [pdfDoc]);
 
   const applyScale = useCallback((nextScaleValue: number) => {
-    const nextScale = nextScaleValue >= 10 ? nextScaleValue : 10;
+    const nextScale = nextScaleValue >= SCALE.min ? nextScaleValue : SCALE.min;
     setScaleState(nextScale);
     if (pdfViewerRef.current) {
-      pdfViewerRef.current.currentScaleValue = String(nextScale / 100);
+      pdfViewerRef.current.currentScaleValue = String(
+        nextScale / SCALE.percent,
+      );
     }
   }, []);
 
@@ -73,13 +103,15 @@ export const usePdfRenderer = ({
     const originalWidth = firstPageWidth / currentScale;
     const offsetWidth = containerRef.current?.offsetWidth;
     const containerWidth =
-      offsetWidth && offsetWidth < 1020 ? offsetWidth - 56 : 1019;
-    let nextScale = -1;
+      offsetWidth && offsetWidth < AUTO_FIT.maxContainerWidth
+        ? offsetWidth - AUTO_FIT.padding
+        : AUTO_FIT.fallbackWidth;
+    let nextScale = SCALE.auto;
 
     if (containerRef.current) {
       nextScale = Math.abs(containerWidth) / originalWidth;
     }
-    applyScale(nextScale * 100);
+    applyScale(nextScale * SCALE.percent);
   }, [applyScale]);
 
   const setScale = useCallback(
@@ -96,13 +128,13 @@ export const usePdfRenderer = ({
 
   const setScrollTop = useCallback((nextScrollTop: number | null) => {
     if (containerRef.current) {
-      containerRef.current.scrollTop = nextScrollTop ?? 0;
+      containerRef.current.scrollTop = nextScrollTop ?? SCROLL_DEFAULT;
     }
   }, []);
 
   const setScrollLeft = useCallback((nextScrollLeft: number | null) => {
     if (containerRef.current) {
-      containerRef.current.scrollLeft = nextScrollLeft ?? 0;
+      containerRef.current.scrollLeft = nextScrollLeft ?? SCROLL_DEFAULT;
     }
   }, []);
 
@@ -225,33 +257,35 @@ export const usePdfRenderer = ({
   }, [activeIndex, pdfChangeHook, pdfDoc, rePosition]);
 
   const zoomIn = useCallback(() => {
-    const nextScale = roundToNearest(scaleRef.current, 10);
+    const nextScale = roundToNearest(scaleRef.current, SCALE.roundTo);
     let newScale = nextScale;
 
-    if (nextScale >= 110 && nextScale < 990) {
-      newScale = nextScale + 20;
-    } else if (nextScale === 75 || nextScale === 125) {
-      newScale = nextScale + 5;
+    if (nextScale >= ZOOM.largeStepMin && nextScale < ZOOM.largeStepMax) {
+      newScale = nextScale + ZOOM.stepLarge;
+    } else if (ZOOM.specialSteps.has(nextScale)) {
+      newScale = nextScale + ZOOM.stepSmall;
     } else {
-      newScale = nextScale + 10;
+      newScale = nextScale + ZOOM.stepDefault;
     }
 
-    if (newScale > 1000) return;
+    if (newScale > SCALE.max) return;
 
     setScale(newScale);
   }, [setScale]);
 
   const zoomOut = useCallback(() => {
     let nextScale = scaleRef.current;
-    nextScale = nextScale === 125 ? nextScale : roundToNearest(nextScale, 10);
+    nextScale = ZOOM.roundingExceptions.has(nextScale)
+      ? nextScale
+      : roundToNearest(nextScale, SCALE.roundTo);
     let newScale = nextScale;
 
-    if (nextScale > 110 && nextScale !== 125) {
-      newScale = nextScale - 20;
-    } else if (nextScale === 75 || nextScale === 125) {
-      newScale = nextScale - 5;
+    if (nextScale > ZOOM.largeStepMin && !ZOOM.specialSteps.has(nextScale)) {
+      newScale = nextScale - ZOOM.stepLarge;
+    } else if (ZOOM.specialSteps.has(nextScale)) {
+      newScale = nextScale - ZOOM.stepSmall;
     } else {
-      newScale = nextScale - 10;
+      newScale = nextScale - ZOOM.stepDefault;
     }
 
     if (newScale <= 0) return;
@@ -263,14 +297,14 @@ export const usePdfRenderer = ({
     if (!pdfViewerRef.current) return;
 
     const currentRotation = pdfViewerRef.current.pagesRotation;
-    pdfViewerRef.current.pagesRotation = currentRotation + 90;
+    pdfViewerRef.current.pagesRotation = currentRotation + ROTATION_STEP;
   }, []);
 
   const rotateLeft = useCallback(() => {
     if (!pdfViewerRef.current) return;
 
     const currentRotation = pdfViewerRef.current.pagesRotation;
-    pdfViewerRef.current.pagesRotation = currentRotation - 90;
+    pdfViewerRef.current.pagesRotation = currentRotation - ROTATION_STEP;
   }, []);
 
   const download = useCallback(async () => {
