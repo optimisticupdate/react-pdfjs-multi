@@ -1,5 +1,3 @@
-import 'custom-event-polyfill';
-
 (() => {
   const throttle = (type: string, name: string) => {
     let running = false;
@@ -9,7 +7,7 @@ import 'custom-event-polyfill';
       }
       running = true;
       requestAnimationFrame(() => {
-        window.dispatchEvent(new CustomEvent(name));
+        window.dispatchEvent(new Event(name));
         running = false;
       });
     };

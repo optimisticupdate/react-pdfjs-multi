@@ -65,7 +65,6 @@
     "react-dom": "^18.0.0"
   },
   "dependencies": {
-    "custom-event-polyfill": "^1.0.7",
     "pdfjs-dist": "^5.4.530"
   }
 }
