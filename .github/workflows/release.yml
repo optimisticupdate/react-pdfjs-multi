@@ -161,6 +161,7 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git checkout --orphan gh-pages
           git rm -rf .
+          git clean -fdx
           cp -R apps/example/dist/* .
           touch .nojekyll
           git add .
