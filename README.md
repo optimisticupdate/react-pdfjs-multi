@@ -4,62 +4,81 @@ React wrapper for pdfjs with multiple file support.
 
 This library uses [pdf.js][1].
 
-> What does in development mean:
->
-> 1.  **MINOR** versions represent **breaking changes**
-> 1.  **PATCH** versions represent **fixes _and_ features**
-> 1.  There are **no deprecation warnings** between releases
-
 ## Installation & Usage
-
-`yarn add react-pdfjs-multi`
-
-or
 
 `npm i react-pdfjs-multi`
 
-Example Usage MultiViewer:
+### Example Usage
 
-```javascript
+#### Minimal example
+
+If you only need the defaults, you can render the component with just the `pdfs` array and the bundled CSS.
+
+```tsx
 import React from 'react';
 import { PdfMultiViewer } from 'react-pdfjs-multi';
+import workerSrc from 'react-pdfjs-multi/dist/pdf.worker.min.mjs?url';
 import 'react-pdfjs-multi/dist/react-pdfjs-multi.css';
 
-const MultiViewerExample = () => {
-  const pdfFiles = [
-    'pdfs/test-pdf-a.pdf',
-    {
-      title:
-        'Trace-based Just-in-Time Type Specialization for DynamicLanguages',
-      source: 'pdfs/compressed.tracemonkey-pldi-09.pdf',
-    },
-    'pdfs/test-pdf-b.pdf',
-    'pdfs/test-pdf-c.pdf',
-  ];
+const MinimalMultiViewer = () => (
+  <PdfMultiViewer pdfs={['/pdfs/sample-a.pdf', '/pdfs/sample-b.pdf']} />
+);
 
-  return (
-    <PdfMultiViewer
-      pdfs={pdfFiles}
-      i18nData={{
-        download: 'Herunterladen',
-        scaleDown: 'Verkleinern',
-        scaleUp: 'Vergrößern',
-        originalSize: 'Originalgröße',
-        pages: 'Seiten',
-        zoom: 'Automatischer Zoom',
-      }}
-    />
-  );
+export default MinimalMultiViewer;
+```
+
+#### MultiViewer customization
+
+This example picks a non-default document via `initialLoadIndex`, and the `icons` prop overrides the visual assets via CSS variables.
+
+```tsx
+import React from 'react';
+import { PdfMultiViewer, type IconConfig } from 'react-pdfjs-multi';
+import workerSrc from 'react-pdfjs-multi/dist/pdf.worker.min.mjs?url';
+import 'react-pdfjs-multi/dist/react-pdfjs-multi.css';
+
+const pdfs = ['/pdfs/sample-a.pdf', '/pdfs/sample-b.pdf'];
+
+const icons: IconConfig = {
+  zoomIn: '/icons/zoom-in.svg',
+  zoomOut: '/icons/zoom-out.svg',
+  rotateLeft: '/icons/rotate-left.svg',
+  rotateRight: '/icons/rotate-right.svg',
+  download: '/icons/download.svg',
+  toggleList: '/icons/toggle-list.svg',
+  selectArrow: '/icons/select-arrow.svg',
+  texture: 'none',
 };
+
+const MultiViewerExample = () => (
+  <PdfMultiViewer
+    pdfs={pdfs}
+    workerSrc={workerSrc}
+    icons={icons}
+    initialLoadIndex={1}
+    i18nData={{
+      download: 'Download',
+      scaleDown: 'Scale down',
+      scaleUp: 'Scale up',
+    }}
+  />
+);
 
 export default MultiViewerExample;
 ```
 
-Example Usage Renderer (Typescript)
+#### PdfRenderer integration
 
-```typescript
-import React, { FC, useState, useEffect } from 'react';
-import { PdfRenderer, PdfjsLib, PDFDocumentProxy } from 'react-pdfjs-multi';
+When building your own viewer, assign the worker once and listen to the `pdfChangeHook` if you need to cache zoom/rotation/scroll positions manually.
+
+```tsx
+import React, { FC, useEffect, useState } from 'react';
+import {
+  PdfRenderer,
+  PdfjsLib,
+  type PDFDocumentProxy,
+  type RendererDocumentPosition,
+} from 'react-pdfjs-multi';
 import workerSrc from 'react-pdfjs-multi/dist/pdf.worker.min.mjs?url';
 
 PdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
@@ -67,21 +86,25 @@ PdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
 const RendererExample: FC = () => {
   const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy>();
 
+  const logPosition = (index: string, position: RendererDocumentPosition) => {
+    console.log('document position', index, position);
+  };
+
   useEffect(() => {
-    const getPdfDoc = async () => {
+    const load = async () => {
       const doc = await PdfjsLib.getDocument({
-        url: 'pdfs/compressed.tracemonkey-pldi-09.pdf',
+        url: '/pdfs/sample-a.pdf',
       }).promise;
 
       setPdfDoc(doc);
     };
 
-    getPdfDoc();
+    load();
   }, []);
 
   if (!pdfDoc) return null;
 
-  return <PdfRenderer pdfDoc={pdfDoc} downloadBtn={false} />;
+  return <PdfRenderer pdfDoc={pdfDoc} downloadBtn pdfChangeHook={logPosition} />;
 };
 
 export default RendererExample;
@@ -169,6 +192,7 @@ const icons: IconConfig = {
 ### PdfMultiViewer
 
 The MultiViewer allows you to pass an array of source strings or an object definition and it lazy-loads PDFs by default, showing the renderer as soon as the active PDF is loaded.
+The list is guarded by the toggle in the option bar; on widths between ~330px and ~667px it switches into an overlay so the renderer keeps the extra space, and selecting a document when the list is overlaid closes it automatically. The viewer also records zoom, rotation, and scroll positions per document via the embedded `pdfChangeHook`, so revisiting a PDF restores the position you left it in.
 
 Props:
 
@@ -183,6 +207,8 @@ Props:
 | lazyLoad        |          | true    | {boolean}       | load only the active PDF until a list item is selected         |
 | initialLoadIndex|          | startIndex | {number|string} | which PDF to prefetch on mount when lazyLoad is enabled     |
 | workerSrc       |          |         | {string}        | pdf.js worker URL                                              |
+
+When `lazyLoad` is enabled (the default), you can use `initialLoadIndex` to prime a different PDF than the one shown first, and `PdfMultiViewer` already passes its own `pdfChangeHook` to `PdfRenderer` so zoom/rotation/scroll state is cached automatically; you only need to provide your own hook if you want that data for something else.
 
 ### i18n
 
