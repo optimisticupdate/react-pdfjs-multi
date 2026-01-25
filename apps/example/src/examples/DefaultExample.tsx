@@ -1,7 +1,7 @@
-import { PdfMultiViewer } from 'react-pdfjs-multi';
+import { PdfMultiViewer, type PdfSource } from 'react-pdfjs-multi';
 
 type Props = {
-  pdfs: string[];
+  pdfs: PdfSource[];
   workerSrc: string;
 };
 

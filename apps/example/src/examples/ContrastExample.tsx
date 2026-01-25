@@ -9,11 +9,11 @@ import {
 } from 'lucide-react';
 import { createElement, useMemo } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { PdfMultiViewer } from 'react-pdfjs-multi';
+import { PdfMultiViewer, type PdfSource } from 'react-pdfjs-multi';
 import './ContrastExample.css';
 
 type Props = {
-  pdfs: string[];
+  pdfs: PdfSource[];
   workerSrc: string;
 };
 

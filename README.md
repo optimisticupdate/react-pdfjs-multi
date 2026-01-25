@@ -260,14 +260,14 @@ If you want the same icon set applied to the renderer controls, pass
 
 ### PdfMultiViewer
 
-The MultiViewer allows you to pass an array of source strings or an object definition and it lazy-loads PDFs by default, showing the renderer as soon as the active PDF is loaded.
+The MultiViewer allows you to pass an array of source strings or objects (optionally with a custom `title`) and it lazy-loads PDFs by default, showing the renderer as soon as the active PDF is loaded.
 The list is guarded by the toggle in the option bar; on widths between ~330px and ~667px it switches into an overlay so the renderer keeps the extra space, and selecting a document when the list is overlaid closes it automatically. The viewer also records zoom, rotation, and scroll positions per document via the embedded `pdfChangeHook`, so revisiting a PDF restores the position you left it in.
 
 Props:
 
 | Name            | Required | Default | Type            | Description                                                    |
 | --------------- | -------- | ------- | --------------- | -------------------------------------------------------------- |
-| pdfs            | true     |         | {array}         | An array of strings or objects                                 |
+| pdfs            | true     |         | {array}         | Strings or `{ source, title? }` objects for each PDF           |
 | autoZoom        |          | true    | {boolean}       | enables/disables autoZoom on component mount and window resize |
 | className       |          |         | {string}        | Adds a class to the outer viewer container                     |
 | controls        |          | true    | {boolean}       | enables/disables controls to e.g. change renderer zoom         |

@@ -5,7 +5,7 @@ import type { I18nDataRenderer } from '@/contexts';
 import { PdfjsLib } from '@/lib';
 
 export type PdfDefinition = {
-  title: string;
+  title?: string;
   source: string;
 };
 
