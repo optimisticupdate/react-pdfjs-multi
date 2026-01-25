@@ -1,5 +1,5 @@
 import type { PDFDocumentProxy, PDFWorker } from 'pdfjs-dist';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { RendererDocumentPosition } from '@/components/PdfRenderer/usePdfRenderer';
 import type { I18nDataRenderer } from '@/contexts';
 import { PdfjsLib } from '@/lib';
@@ -60,6 +60,7 @@ export const usePdfMultiViewer = ({
   const workerRef = useRef<PDFWorker | null>(null);
   const loadingIndicesRef = useRef<Set<number>>(new Set());
   const initialLoadDoneRef = useRef(false);
+  const positionsRef = useRef<Map<number, RendererDocumentPosition>>(new Map());
 
   const [files, setFiles] = useState<PdfFile[]>(() => {
     const mapped = pdfs.map(createPdfFile);
@@ -67,6 +68,7 @@ export const usePdfMultiViewer = ({
     return mapped;
   });
   const [activeIndex, setActiveIndex] = useState<string>(() => `${startIndex}`);
+  const [_pendingIndex, setPendingIndex] = useState<string | null>(null);
   const [listVisible, setListVisible] = useState(true);
   const [overlayMode, setOverlayMode] = useState(false);
 
@@ -131,6 +133,14 @@ export const usePdfMultiViewer = ({
             };
           }),
         );
+
+        setPendingIndex((current) => {
+          if (current === String(index)) {
+            setActiveIndex(current);
+            return null;
+          }
+          return current;
+        });
       } catch (_error) {
         setFileLoading(index, false);
       } finally {
@@ -142,9 +152,12 @@ export const usePdfMultiViewer = ({
 
   const selectPdf = useCallback(
     (nextIndex: string, file: PdfFile) => () => {
-      setActiveIndex(nextIndex);
       if (lazyLoad && !file.pdfProxy) {
+        setPendingIndex(nextIndex);
         void loadPdfDocument(file, Number(nextIndex));
+      } else {
+        setPendingIndex(null);
+        setActiveIndex(nextIndex);
       }
       if (overlayMode && listVisible) toggleList();
     },
@@ -186,15 +199,7 @@ export const usePdfMultiViewer = ({
 
   const rememberPosition = useCallback(
     (index: string, position: RendererDocumentPosition) => {
-      setFiles((state) =>
-        state.map((pdfFile, pdfIndex) => {
-          if (pdfIndex !== Number(index)) return pdfFile;
-          return {
-            ...pdfFile,
-            ...position,
-          };
-        }),
-      );
+      positionsRef.current.set(Number(index), position);
     },
     [],
   );
@@ -236,7 +241,13 @@ export const usePdfMultiViewer = ({
     void loadPdfDocument(nextFile, nextIndex);
   }, [activeIndex, files, lazyLoad, loadPdfDocument, resolveIndex]);
 
-  const pdfToShow = files[Number(activeIndex)];
+  const pdfToShow = useMemo(() => {
+    const resolvedIndex = Number(activeIndex);
+    const file = files[resolvedIndex];
+    if (!file) return undefined;
+    const position = positionsRef.current.get(resolvedIndex);
+    return position ? { ...file, ...position } : file;
+  }, [activeIndex, files]);
 
   return {
     activeIndex,

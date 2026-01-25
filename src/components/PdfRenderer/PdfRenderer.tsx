@@ -1,6 +1,6 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { PDFViewer } from 'pdfjs-dist/web/pdf_viewer.mjs';
-import { forwardRef, useImperativeHandle } from 'react';
+import { forwardRef, useImperativeHandle, useMemo } from 'react';
 import 'pdfjs-dist/web/pdf_viewer.css';
 import '@/components/PdfRenderer/PdfRenderer.css';
 import PdfRendererView from '@/components/PdfRenderer/PdfRendererView';
@@ -82,7 +82,7 @@ const PdfRenderer = forwardRef<PdfRendererHandle, Props>(
       },
     }));
 
-    const iconStyles = buildIconStyles(icons);
+    const iconStyles = useMemo(() => buildIconStyles(icons), [icons]);
 
     return (
       <PdfRendererView

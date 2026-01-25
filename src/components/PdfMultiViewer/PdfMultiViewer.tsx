@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import '@/components/PdfMultiViewer/PdfMultiViewer.css';
 import PdfMultiViewerView from '@/components/PdfMultiViewer/PdfMultiViewerView';
 import {
@@ -23,6 +24,8 @@ type Props = {
   pdfs: PdfSource[];
 } & Partial<DefaultProps>;
 
+const DEFAULT_I18N_DATA: I18nData = { loading: 'Loading...', pages: 'Pages' };
+
 const PdfMultiViewer = ({
   pdfs,
   autoZoom = true,
@@ -31,7 +34,7 @@ const PdfMultiViewer = ({
   lazyLoad = true,
   initialLoadIndex,
   startIndex = '0',
-  i18nData = { loading: 'Loading...', pages: 'Pages' },
+  i18nData = DEFAULT_I18N_DATA,
   workerSrc,
 }: Props) => {
   const {
@@ -53,7 +56,7 @@ const PdfMultiViewer = ({
     workerSrc,
   });
 
-  const iconStyles = buildIconStyles(icons);
+  const iconStyles = useMemo(() => buildIconStyles(icons), [icons]);
 
   return (
     <PdfMultiViewerView

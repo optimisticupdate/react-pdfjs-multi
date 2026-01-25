@@ -1,5 +1,6 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { CSSProperties, RefObject } from 'react';
+import { memo, useMemo } from 'react';
 import type {
   I18nData,
   PdfFile,
@@ -25,6 +26,91 @@ type Props = {
   onSelectPdf: (nextIndex: string, file: PdfFile) => () => void;
   onToggleList: () => void;
 };
+
+type ListProps = {
+  activeIndex: string;
+  files: PdfFile[];
+  i18nData: I18nData;
+  listVisible: boolean;
+  overlayMode: boolean;
+  onSelectPdf: (nextIndex: string, file: PdfFile) => () => void;
+};
+
+type ListItemProps = {
+  file: PdfFile;
+  i18nData: I18nData;
+  index: number;
+  isActive: boolean;
+  onSelectPdf: (nextIndex: string, file: PdfFile) => () => void;
+};
+
+const PdfMultiViewerListItem = memo(
+  ({ file, i18nData, index, isActive, onSelectPdf }: ListItemProps) => {
+    const handleSelect = useMemo(
+      () => onSelectPdf(String(index), file),
+      [file, index, onSelectPdf],
+    );
+    const isLoading = Boolean(file.isLoading && !file.pdfProxy);
+
+    return (
+      <li
+        className={`pdf-viewer-list-item${file.pdfProxy ? ' loaded' : ''}${
+          isLoading ? ' loading' : ''
+        }${isActive ? ' active' : ''}`}
+      >
+        <button
+          className="pdf-viewer-list-item-button"
+          onClick={handleSelect}
+          type="button"
+        >
+          {file.title || file.source}
+          {file.pdfProxy && (
+            <div className="pdf-viewer-list-item-meta">
+              {i18nData?.pages ?? 'Pages'}: {file.pdfProxy.numPages}
+            </div>
+          )}
+          {isLoading && !file.pdfProxy && (
+            <div className="pdf-viewer-list-item-meta">
+              {i18nData?.loading ?? 'Loading...'}
+            </div>
+          )}
+        </button>
+      </li>
+    );
+  },
+);
+
+PdfMultiViewerListItem.displayName = 'PdfMultiViewerListItem';
+
+const PdfMultiViewerList = memo(
+  ({
+    activeIndex,
+    files,
+    i18nData,
+    listVisible,
+    overlayMode,
+    onSelectPdf,
+  }: ListProps) => (
+    <ul
+      className={`pdf-viewer-list${!listVisible ? ' hidden' : ''}${
+        overlayMode ? ' overlay' : ''
+      }`}
+    >
+      {files.map((file, index) => (
+        <PdfMultiViewerListItem
+          file={file}
+          i18nData={i18nData}
+          index={index}
+          isActive={String(index) === String(activeIndex)}
+          key={file.source}
+          onSelectPdf={onSelectPdf}
+        />
+      ))}
+    </ul>
+  ),
+);
+
+PdfMultiViewerList.displayName = 'PdfMultiViewerList';
 
 const PdfMultiViewerView = ({
   activeIndex,
@@ -56,43 +142,14 @@ const PdfMultiViewerView = ({
         <span className="toggle-list-label" aria-hidden="true" />
       </button>
     </div>
-    <ul
-      className={`pdf-viewer-list${!listVisible ? ' hidden' : ''}${
-        overlayMode ? ' overlay' : ''
-      }`}
-    >
-      {files.map((file, index) => {
-        const handleSelect = onSelectPdf(String(index), file);
-        const isLoading = Boolean(file.isLoading && !file.pdfProxy);
-
-        return (
-          <li
-            className={`pdf-viewer-list-item${file.pdfProxy ? ' loaded' : ''}${
-              isLoading ? ' loading' : ''
-            }${activeIndex === String(index) ? ' active' : ''}`}
-            key={file.source}
-          >
-            <button
-              className="pdf-viewer-list-item-button"
-              onClick={handleSelect}
-              type="button"
-            >
-              {file.title || file.source}
-              {file.pdfProxy && (
-                <div className="pdf-viewer-list-item-meta">
-                  {i18nData?.pages ?? 'Pages'}: {file.pdfProxy.numPages}
-                </div>
-              )}
-              {isLoading && !file.pdfProxy && (
-                <div className="pdf-viewer-list-item-meta">
-                  {i18nData?.loading ?? 'Loading...'}
-                </div>
-              )}
-            </button>
-          </li>
-        );
-      })}
-    </ul>
+    <PdfMultiViewerList
+      activeIndex={activeIndex}
+      files={files}
+      i18nData={i18nData}
+      listVisible={listVisible}
+      overlayMode={overlayMode}
+      onSelectPdf={onSelectPdf}
+    />
     <div className="pdf-viewer-multi-renderer">
       {pdfToShow?.pdfProxy ? (
         <PdfRenderer
