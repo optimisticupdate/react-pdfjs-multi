@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+import { useMemo } from 'react';
 import '@/components/PdfMultiViewer/PdfMultiViewer.css';
 import PdfMultiViewerView from '@/components/PdfMultiViewer/PdfMultiViewerView';
 import {
@@ -10,10 +12,15 @@ import type { IconConfig } from '@/types/iconConfig';
 
 type DefaultProps = {
   autoZoom?: boolean;
+  className?: string;
   controls?: boolean;
   icons?: IconConfig;
   lazyLoad?: boolean;
   initialLoadIndex?: string | number;
+  rendererIcons?: IconConfig;
+  rendererClassName?: string;
+  rendererStyle?: CSSProperties;
+  style?: CSSProperties;
   startIndex?: string;
   i18nData?: I18nData;
   workerSrc?: string;
@@ -23,15 +30,22 @@ type Props = {
   pdfs: PdfSource[];
 } & Partial<DefaultProps>;
 
+const DEFAULT_I18N_DATA: I18nData = { loading: 'Loading...', pages: 'Pages' };
+
 const PdfMultiViewer = ({
   pdfs,
   autoZoom = true,
+  className,
   controls = true,
   icons,
   lazyLoad = true,
   initialLoadIndex,
+  rendererIcons,
+  rendererClassName,
+  rendererStyle,
+  style,
   startIndex = '0',
-  i18nData = { loading: 'Loading...', pages: 'Pages' },
+  i18nData = DEFAULT_I18N_DATA,
   workerSrc,
 }: Props) => {
   const {
@@ -53,15 +67,20 @@ const PdfMultiViewer = ({
     workerSrc,
   });
 
-  const iconStyles = buildIconStyles(icons);
+  const iconStyles = useMemo(() => buildIconStyles(icons), [icons]);
+  const mergedStyles = useMemo(() => {
+    if (!iconStyles && !style) return undefined;
+    return { ...(iconStyles ?? {}), ...(style ?? {}) };
+  }, [iconStyles, style]);
 
   return (
     <PdfMultiViewerView
       activeIndex={activeIndex}
       autoZoom={autoZoom}
+      className={className}
       controls={controls}
       files={files}
-      iconStyles={iconStyles}
+      iconStyles={mergedStyles}
       i18nData={i18nData}
       listVisible={listVisible}
       onRememberPosition={rememberPosition}
@@ -69,6 +88,9 @@ const PdfMultiViewer = ({
       onToggleList={toggleList}
       overlayMode={overlayMode}
       pdfToShow={pdfToShow}
+      rendererIcons={rendererIcons}
+      rendererClassName={rendererClassName}
+      rendererStyle={rendererStyle}
       viewerContainerRef={viewerContainerRef}
     />
   );
