@@ -2,6 +2,8 @@
 
 React wrapper for pdfjs with multiple file support.
 
+You can find a working example [here][2].
+
 This library uses [pdf.js][1].
 
 ## Installation & Usage
@@ -330,3 +332,4 @@ Props:
 | pdfChangeHook |          | null    | {func}             | Callback function which gets a position object                 |
 
 [1]: https://mozilla.github.io/pdf.js/
+[2]: https://optimisticupdate.github.io/react-pdfjs-multi/

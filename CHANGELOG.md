@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.0-rc.5 - 2026-01-25
+
+- Add custom styling hooks to `PdfMultiViewer`/`PdfRenderer` (className, style, renderer icons/styles).
+- Improve lazy-load selection so the active document switches after the PDF finishes loading.
+- Allow optional custom titles in `PdfMultiViewer` pdf sources.
+- Update the example app with a contrast-themed viewer and richer UI styling.
+- Refresh README usage, theming recipe, and `pdfs` prop docs (`{ source, title? }`).
+
 ## v1.0.0-rc.1 - 2026-01-24
 
 ### Breaking changes
