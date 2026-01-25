@@ -7,10 +7,12 @@ import type {
 } from '@/components/PdfMultiViewer/usePdfMultiViewer';
 import PdfRenderer from '@/components/PdfRenderer/PdfRenderer';
 import type { RendererDocumentPosition } from '@/components/PdfRenderer/usePdfRenderer';
+import type { IconConfig } from '@/types/iconConfig';
 
 type Props = {
   activeIndex: string;
   autoZoom: boolean;
+  className?: string;
   controls: boolean;
   files: PdfFile[];
   iconStyles?: CSSProperties;
@@ -18,6 +20,9 @@ type Props = {
   listVisible: boolean;
   overlayMode: boolean;
   pdfToShow?: PdfFile;
+  rendererIcons?: IconConfig;
+  rendererClassName?: string;
+  rendererStyle?: CSSProperties;
   viewerContainerRef: RefObject<HTMLDivElement>;
   onRememberPosition: (
     index: string,
@@ -115,6 +120,7 @@ PdfMultiViewerList.displayName = 'PdfMultiViewerList';
 const PdfMultiViewerView = ({
   activeIndex,
   autoZoom,
+  className,
   controls,
   files,
   iconStyles,
@@ -122,13 +128,16 @@ const PdfMultiViewerView = ({
   listVisible,
   overlayMode,
   pdfToShow,
+  rendererIcons,
+  rendererClassName,
+  rendererStyle,
   viewerContainerRef,
   onRememberPosition,
   onSelectPdf,
   onToggleList,
 }: Props) => (
   <div
-    className="pdfjs-multi pdf-multi-viewer"
+    className={`pdfjs-multi pdf-multi-viewer${className ? ` ${className}` : ''}`}
     ref={viewerContainerRef}
     style={iconStyles}
   >
@@ -155,7 +164,10 @@ const PdfMultiViewerView = ({
         <PdfRenderer
           activeIndex={activeIndex}
           autoZoom={autoZoom}
+          className={rendererClassName}
           controls={controls}
+          icons={rendererIcons}
+          style={rendererStyle}
           pdfDoc={pdfToShow.pdfProxy as PDFDocumentProxy}
           i18nData={i18nData}
           pdfChangeHook={onRememberPosition}

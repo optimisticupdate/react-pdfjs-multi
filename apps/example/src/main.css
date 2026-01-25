@@ -32,6 +32,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .app-header h1 {
@@ -52,6 +54,65 @@ body {
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
 }
 
+.example-switcher {
+  display: inline-flex;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  padding: 4px;
+  gap: 6px;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.example-switcher-button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #475569;
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.example-switcher-button:hover,
+.example-switcher-button:focus-visible {
+  background: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  outline: none;
+}
+
+.example-switcher-button.active {
+  background: #0f172a;
+  color: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.example-meta {
+  display: grid;
+  gap: 6px;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.08),
+    inset 0 0 0 1px rgba(148, 163, 184, 0.2);
+}
+
+.example-meta-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.example-meta-description {
+  color: #64748b;
+  font-size: 14px;
+}
+
 @media (max-width: 900px) {
   .app {
     padding: 16px;
@@ -59,5 +120,14 @@ body {
 
   .viewer-shell {
     min-height: 360px;
+  }
+
+  .example-switcher {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .example-meta {
+    border-radius: 12px;
   }
 }

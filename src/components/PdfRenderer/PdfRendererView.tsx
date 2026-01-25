@@ -5,6 +5,7 @@ import { defaultI18n, I18nContext, type I18nDataRenderer } from '@/contexts';
 
 type Props = {
   autoZoom: boolean;
+  className?: string;
   containerRef: RefObject<HTMLDivElement>;
   controls: boolean;
   downloadBtn: boolean;
@@ -22,6 +23,7 @@ type Props = {
 
 const PdfRendererView = ({
   autoZoom,
+  className,
   containerRef,
   controls,
   downloadBtn,
@@ -42,12 +44,16 @@ const PdfRendererView = ({
   );
 
   return (
-    <div className="pdfjs-multi renderer-container" style={iconStyles}>
+    <div
+      className={`pdfjs-multi renderer-container${className ? ` ${className}` : ''}`}
+      style={iconStyles}
+    >
       {controls && (
         <I18nContext.Provider value={i18nValue}>
           <PdfRendererControls
             autoZoom={autoZoom}
             downloadBtn={downloadBtn}
+            iconStyles={iconStyles}
             scale={scale}
             setScale={setScale}
             onDownload={onDownload}

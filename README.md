@@ -55,6 +55,7 @@ const MultiViewerExample = () => (
     pdfs={pdfs}
     workerSrc={workerSrc}
     icons={icons}
+    rendererIcons={icons}
     initialLoadIndex={1}
     i18nData={{
       download: 'Download',
@@ -114,13 +115,14 @@ export default RendererExample;
 
 A minimal workspace example lives at `apps/example`.
 
+- `apps/example/src/examples/DefaultExample.tsx`
+- `apps/example/src/examples/ContrastExample.tsx` + `ContrastExample.css`
+
 ```bash
 pnpm install
 pnpm start
 pnpm dev:example
 ```
-
-Run `pnpm start` and `pnpm dev:example` in separate terminals during development.
 
 ### Styling
 
@@ -139,6 +141,70 @@ Example override:
   --pdfjs-multi-text: #1f2933;
   --pdfjs-multi-surface: #ffffff;
   --pdfjs-multi-texture: none;
+}
+```
+
+#### Theming recipe (example)
+
+Here is a compact “high-contrast” pattern similar to the example app. It uses
+icon overrides, CSS variables, and a scoped theme class:
+
+```tsx
+import React from 'react';
+import type { IconConfig } from 'react-pdfjs-multi';
+import { PdfMultiViewer } from 'react-pdfjs-multi';
+
+const icons: IconConfig = {
+  zoomIn: '/icons/zoom-in.svg',
+  zoomOut: '/icons/zoom-out.svg',
+  rotateLeft: '/icons/rotate-left.svg',
+  rotateRight: '/icons/rotate-right.svg',
+  download: '/icons/download.svg',
+  toggleList: '/icons/toggle-list.svg',
+  selectArrow: '/icons/select-arrow.svg',
+};
+
+const viewerStyle = {
+  '--pdfjs-multi-bg': '#0a0f1c',
+  '--pdfjs-multi-texture': 'none',
+  '--pdfjs-multi-text': '#e2e8f0',
+  '--pdfjs-multi-surface': 'rgba(15, 23, 42, 0.9)',
+  '--pdfjs-multi-surface-active': 'rgba(30, 41, 59, 0.92)',
+  '--pdfjs-multi-muted-text': '#94a3b8',
+} as const;
+
+const rendererStyle = {
+  '--pdfjs-multi-controls-bg': '#0f172a',
+  '--pdfjs-multi-controls-text': '#f8fafc',
+  '--pdfjs-multi-control-icon-size': '18px',
+  '--pdfjs-multi-select-text': '#f8fafc',
+} as const;
+
+const HighContrastViewer = () => (
+  <div className="theme-contrast">
+    <PdfMultiViewer
+      pdfs={['/pdfs/sample-a.pdf', '/pdfs/sample-b.pdf']}
+      icons={icons}
+      rendererIcons={icons}
+      style={viewerStyle}
+      rendererStyle={rendererStyle}
+    />
+  </div>
+);
+```
+
+```css
+.theme-contrast .renderer-controls {
+  /* renderer-controls defines its own icon vars, so inherit in themed skins */
+  --pdfjs-multi-control-icon-zoom-out: inherit;
+  --pdfjs-multi-control-icon-zoom-in: inherit;
+  --pdfjs-multi-control-icon-rotate-left: inherit;
+  --pdfjs-multi-control-icon-rotate-right: inherit;
+  --pdfjs-multi-control-icon-download: inherit;
+}
+
+.theme-contrast .dropdown-toolbar-container {
+  --pdfjs-multi-select-icon: inherit;
 }
 ```
 
@@ -189,6 +255,9 @@ const icons: IconConfig = {
 };
 ```
 
+If you want the same icon set applied to the renderer controls, pass
+`rendererIcons` to `PdfMultiViewer` (or use `icons` directly on `PdfRenderer`).
+
 ### PdfMultiViewer
 
 The MultiViewer allows you to pass an array of source strings or an object definition and it lazy-loads PDFs by default, showing the renderer as soon as the active PDF is loaded.
@@ -200,12 +269,17 @@ Props:
 | --------------- | -------- | ------- | --------------- | -------------------------------------------------------------- |
 | pdfs            | true     |         | {array}         | An array of strings or objects                                 |
 | autoZoom        |          | true    | {boolean}       | enables/disables autoZoom on component mount and window resize |
+| className       |          |         | {string}        | Adds a class to the outer viewer container                     |
 | controls        |          | true    | {boolean}       | enables/disables controls to e.g. change renderer zoom         |
 | icons           |          |         | {IconConfig}    | Override default icons and texture                             |
+| rendererIcons   |          |         | {IconConfig}    | Override renderer control icons                                |
+| rendererClassName |        |         | {string}        | Adds a class to the renderer container                         |
+| rendererStyle   |          |         | {CSSProperties} | Inline styles for the renderer container                       |
 | i18nData        |          | {}\*    | {I18nData}      | An object of translated strings, default language is en        |
 | startIndex      |          | 0       | {number}        | first pdf to display using array index                         |
 | lazyLoad        |          | true    | {boolean}       | load only the active PDF until a list item is selected         |
 | initialLoadIndex|          | startIndex | {number|string} | which PDF to prefetch on mount when lazyLoad is enabled     |
+| style           |          |         | {CSSProperties} | Inline styles for the outer viewer container                   |
 | workerSrc       |          |         | {string}        | pdf.js worker URL                                              |
 
 When `lazyLoad` is enabled (the default), you can use `initialLoadIndex` to prime a different PDF than the one shown first, and `PdfMultiViewer` already passes its own `pdfChangeHook` to `PdfRenderer` so zoom/rotation/scroll state is cached automatically; you only need to provide your own hook if you want that data for something else.
@@ -242,10 +316,12 @@ Props:
 | ------------- | -------- | ------- | ------------------ | -------------------------------------------------------------- |
 | pdfDoc        | true     |         | {PDFDocumentProxy} | A proxy of the pdf document to display                         |
 | autoZoom      |          | true    | {boolean}          | enables/disables autoZoom on component mount and window resize |
+| className     |          |         | {string}           | Adds a class to the renderer container                         |
 | controls      |          | true    | {boolean}          | enables/disables controls to e.g. change renderer zoom         |
 | downloadBtn   |          | true    | {boolean}          | enables/disables download button                               |
 | icons         |          |         | {IconConfig}       | Override default icons and texture                             |
 | i18nData      |          | {}\*    | {I18nDataRenderer} | An object of translated strings, default language is en        |
+| style         |          |         | {CSSProperties}    | Inline styles for the renderer container                       |
 | zoom          |          | null    | {number}           | Initial Zoom                                                   |
 | rotation      |          | null    | {number}           | Initial Rotation                                               |
 | scrollTop     |          | null    | {number}           | Initial ScrollTop                                              |

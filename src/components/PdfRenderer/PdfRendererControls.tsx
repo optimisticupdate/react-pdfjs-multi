@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Fragment } from 'react';
 import ZoomSelectBox from '@/components/PdfRenderer/ZoomSelectBox';
 import '@/components/PdfRenderer/PdfRendererControls.css';
@@ -6,6 +7,7 @@ import { I18nContext } from '@/contexts';
 type Props = {
   autoZoom?: boolean;
   downloadBtn?: boolean;
+  iconStyles?: CSSProperties;
   onDownload: () => void;
   onZoomIn: () => void;
   onZoomOut: () => void;
@@ -18,6 +20,7 @@ type Props = {
 const PdfControls = ({
   autoZoom,
   downloadBtn,
+  iconStyles,
   onDownload,
   onZoomIn,
   onZoomOut,
@@ -26,7 +29,7 @@ const PdfControls = ({
   scale,
   setScale,
 }: Props) => (
-  <div className="renderer-controls">
+  <div className="renderer-controls" style={iconStyles}>
     <div>
       <I18nContext.Consumer>
         {({ scaleDown, scaleUp }) => (

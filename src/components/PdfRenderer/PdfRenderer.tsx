@@ -1,5 +1,6 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { PDFViewer } from 'pdfjs-dist/web/pdf_viewer.mjs';
+import type { CSSProperties } from 'react';
 import { forwardRef, useImperativeHandle, useMemo } from 'react';
 import 'pdfjs-dist/web/pdf_viewer.css';
 import '@/components/PdfRenderer/PdfRenderer.css';
@@ -17,11 +18,13 @@ export type { RendererDocumentPosition } from '@/components/PdfRenderer/usePdfRe
 type DefaultProps = {
   activeIndex?: string;
   autoZoom?: boolean;
+  className?: string;
   controls?: boolean;
   downloadBtn: boolean;
   icons?: IconConfig;
   i18nData?: I18nDataRenderer;
   pdfChangeHook?: PdfChangeHook | null;
+  style?: CSSProperties;
   zoom?: number;
   rotation?: number;
   scrollTop?: number | null;
@@ -42,11 +45,13 @@ const PdfRenderer = forwardRef<PdfRendererHandle, Props>(
       pdfDoc,
       activeIndex = '0',
       autoZoom = true,
+      className,
       controls = true,
       downloadBtn = true,
       icons,
       i18nData = defaultI18n,
       pdfChangeHook = null,
+      style,
       zoom,
       rotation = 0,
       scrollTop = 0,
@@ -83,14 +88,19 @@ const PdfRenderer = forwardRef<PdfRendererHandle, Props>(
     }));
 
     const iconStyles = useMemo(() => buildIconStyles(icons), [icons]);
+    const mergedStyles = useMemo(() => {
+      if (!iconStyles && !style) return undefined;
+      return { ...(iconStyles ?? {}), ...(style ?? {}) };
+    }, [iconStyles, style]);
 
     return (
       <PdfRendererView
         autoZoom={autoZoom}
+        className={className}
         containerRef={containerRef}
         controls={controls}
         downloadBtn={downloadBtn}
-        iconStyles={iconStyles}
+        iconStyles={mergedStyles}
         i18nData={i18nData}
         isLoading={isLoading}
         scale={scale}
