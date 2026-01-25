@@ -224,3 +224,53 @@
   color: #e2e8f0;
   font-weight: 600;
 }
+
+@media (max-width: 700px) {
+  .viewer-shell.theme-contrast {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  .viewer-shell.theme-contrast .pdf-multi-viewer {
+    border-radius: 18px;
+  }
+
+  .viewer-shell.theme-contrast .pdf-viewer-list.overlay {
+    left: 8px;
+    right: 8px;
+    width: calc(100% - 16px);
+    min-width: 0;
+    max-width: none;
+    top: calc(var(--pdfjs-multi-option-bar-height) + 8px);
+    bottom: 8px;
+    height: auto;
+    max-height: none;
+    border-radius: 16px;
+    transform: translateX(0);
+    box-shadow:
+      0 18px 30px rgba(2, 6, 23, 0.6),
+      inset 0 0 0 1px rgba(148, 163, 184, 0.12);
+  }
+
+  .viewer-shell.theme-contrast .pdf-viewer-list.overlay.hidden {
+    margin-left: 0;
+    transform: translateX(-110%);
+  }
+
+  .viewer-shell.theme-contrast .pdf-viewer-list {
+    padding: 10px;
+  }
+
+  .viewer-shell.theme-contrast .pdf-viewer-list-item {
+    margin-bottom: 10px;
+  }
+
+  .viewer-shell.theme-contrast .renderer-controls {
+    gap: 10px;
+    padding: 0 6px;
+  }
+
+  .viewer-shell.theme-contrast .renderer-controls .dropdown-toolbar {
+    width: 160px;
+  }
+}
